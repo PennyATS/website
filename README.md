@@ -28,4 +28,4 @@ I reviewed [Superdesign Skill](https://github.com/superdesigndev/superdesign-ski
 
 ## Tracking
 
-The GitHub App currently returns `403 Resource not accessible by integration` when creating an issue in this repository. The issue body prepared for this work is in `docs/issue-draft.md` and should be published to the PennyATS roadmap board as **In Progress** when write access is restored.
+[Website issue #2](https://github.com/PennyATS/website/issues/2) is on the PennyATS roadmap board in **In Progress**. The first homepage is proposed for review on `codex/website-foundation`; the broader website brief remains follow-up work.
