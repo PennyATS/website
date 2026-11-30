@@ -4,7 +4,7 @@ An independently deployable, static public website for PennyATS. The site uses H
 
 ## Local preview
 
-From this repository, run `python -m http.server 8080` and open `http://localhost:8080`. Run `node scripts/check-site.mjs` to check local links, images, page metadata, and the supplied design references.
+From this repository, run `npm run start` and open `http://localhost:3000/`. Set `PORT` to use another port. Run `npm run check` to check local links, images, page metadata, and the supplied design references. The preview server binds to your computer only and needs no npm dependencies.
 
 ## Pages
 
