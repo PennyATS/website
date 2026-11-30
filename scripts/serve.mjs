@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 4173);
 const host = '127.0.0.1';
 const types = {
   '.css': 'text/css; charset=utf-8',
@@ -55,5 +55,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`PennyATS website: http://localhost:${port}/`);
+  console.log(`PennyATS landing page: http://${host}:${port}/`);
 });
