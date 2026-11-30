@@ -31,6 +31,13 @@ const server = createServer(async (request, response) => {
     return;
   }
 
+  const publicFile = pathname.startsWith('/public/');
+  const rootPage = pathname.endsWith('.html') && !pathname.slice(1).includes('/');
+  if (pathname !== '/' && pathname !== '/styles.css' && !rootPage && !publicFile) {
+    response.writeHead(404).end('Not found');
+    return;
+  }
+
   const file = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
   if (!file.startsWith(`${root}${sep}`)) {
     response.writeHead(403).end('Forbidden');
