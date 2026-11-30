@@ -76,5 +76,46 @@
 @media(max-width:760px){.nav{position:relative}.mobile-menu{display:block;margin-left:auto}.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid #b5c7b9;border-radius:6px;padding:10px 14px;font-size:14px;font-weight:650;color:var(--forest);background:#fff}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu[open] .mobile-menu-links{position:absolute;z-index:20;top:calc(100% - 1px);left:0;right:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 30px rgba(18,56,47,.12)}.mobile-menu-links a{padding:13px 18px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}.mobile-menu-links a:last-child{border-bottom:0}.mobile-menu-links a:hover{background:var(--sage)}}
 @media(max-width:1000px){.footer-links{grid-template-columns:repeat(3,max-content)}}
 @media(max-width:760px){.footer-links{grid-template-columns:repeat(2,max-content)}}
+
+/* Landing page: editorial grid and restrained product presentation. */
+.home-page{--forest:#111514;--ink:#111514;--text:#4d5350;--muted:#777c79;--paper:#fff;--sage:#f4f5f3;--line:#dedfdd;background:#fff}
+.home-page .site-header{background:#fff}
+.home-page main{max-width:1240px;margin-inline:auto}
+.home-page .shell{width:min(100% - 72px,1240px)}
+.home-page .site-header .shell,.home-page main,.home-page .site-footer .shell{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.home-page .nav{min-height:76px;padding-inline:24px}
+.home-page .brand{font-size:22px;letter-spacing:-.06em}
+.home-page .brand-mark{border-radius:0;background:#111514}
+.home-page .nav-links{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.home-page .button{border-radius:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.025em;font-size:12px}
+.home-page .button-primary{background:#111514}
+.home-page .button-primary:hover{background:#303636}
+.home-page .button-secondary{border-color:#111514}
+.home-page .hero{padding:116px 48px 0;text-align:center}
+.home-page .eyebrow{color:#5a5e5b;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;letter-spacing:.11em}
+.home-page h1{max-width:none;margin:27px auto 23px;font-size:clamp(62px,7vw,112px);line-height:.97;letter-spacing:-.078em;font-weight:590}
+.home-page h1 em{font-style:normal;color:#173ed2}
+.home-page .hero-lead{max-width:660px;margin:0 auto;color:#5a5e5b;font-size:19px;line-height:1.55}
+.home-page .hero-actions{justify-content:center;margin:38px 0 93px}
+.home-page .hero-actions .text-link{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;text-transform:uppercase}
+.home-page .product-preview{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;text-align:left}
+.home-page .product-preview figcaption{padding:0 0 0 1px;min-height:55px;border-bottom:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;letter-spacing:.06em}
+.home-page .product-preview figcaption strong{font-size:11px}
+.home-page .product-preview img{border:1px solid var(--line);border-bottom:0}
+.home-page .section{padding:108px 48px;border-top:1px solid var(--line)}
+.home-page .section-intro h2,.home-page .ownership h2,.home-page .start h2{font-size:clamp(42px,4.8vw,66px);font-weight:560;letter-spacing:-.065em}
+.home-page .workflow{grid-template-columns:.9fr 1.1fr;gap:110px}
+.home-page .workflow-list li{padding-block:30px}
+.home-page .step-number,.home-page .feature-index{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.home-page .section-forest{background:#111514}
+.home-page .ownership{gap:100px}
+.home-page .feature-grid{gap:40px}
+.home-page .feature-grid article{border-top:1px solid #111514}
+.home-page .section-sage{background:#f4f5f3}
+.home-page .start-options a{border-color:#cfd2ce}
+.home-page .site-footer{padding:0;background:#f4f5f3}
+.home-page .footer-inner{padding:52px 24px}
+@media(max-width:1000px){.home-page .workflow,.home-page .ownership{gap:50px}}
+@media(max-width:760px){.home-page .shell{width:min(100% - 28px,1240px)}.home-page .nav{padding-inline:14px;min-height:68px}.home-page .hero{padding:79px 18px 0}.home-page h1{font-size:clamp(52px,13vw,76px);line-height:1.01}.home-page .hero-lead{font-size:17px}.home-page .hero-actions{margin:34px 0 67px}.home-page .hero-actions .text-link{width:100%;margin:8px 0 0}.home-page .product-preview figcaption{padding:11px 0;gap:3px}.home-page .section{padding:76px 18px}.home-page .workflow,.home-page .ownership,.home-page .start{gap:48px}.home-page .footer-inner{padding:42px 18px}.home-page .mobile-menu summary{border-radius:0}}
 @media(max-width:1000px){.feature-story,.feature-story.reverse,.split-content,.callout-row,.docs-layout{gap:50px}.path-section{grid-template-columns:200px 1fr;gap:50px}}
 @media(max-width:760px){.page-hero{padding-top:64px;padding-bottom:70px}.page-hero h1{font-size:clamp(38px,9vw,52px)}.page-lead{font-size:17px}.feature-story,.feature-story.reverse,.split-content,.callout-row,.docs-layout,.path-section{display:flex;flex-direction:column;gap:26px}.feature-story{padding-block:70px}.feature-story.reverse .feature-copy,.feature-story.reverse .feature-shot{grid-column:auto;grid-row:auto}.feature-copy h2,.split-content h2,.callout-row h2,.docs-layout h2,.path-body h2{font-size:38px}.fit-grid{grid-template-columns:1fr;gap:25px}.path-section{padding-block:55px}.path-label{flex-direction:row;align-items:baseline}.benefit-list article{grid-template-columns:42px 1fr}.section-forest .operator-list{width:100%}.docs-layout .link-stack{width:100%}}
