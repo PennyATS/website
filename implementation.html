@@ -1,13 +1,156 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12382f"><meta name="description" content="A practical sequence for implementing PennyATS, from fit and deployment through candidate migration, cutover, and ongoing operations."><title>Implementation and support — PennyATS</title><link rel="stylesheet" href="styles.css"></head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="PennyATS home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>PennyATS</span></a><nav class="nav-links" aria-label="Main navigation"><a href="features.html">Features</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">GitHub ↗</a></nav><a class="button button-primary nav-cta" href="get-started.html">Get started →</a><details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu-links" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="features.html">Features</a><a href="use-cases.html">Use cases</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="get-started.html">Get started</a><a href="implementation.html">Implementation</a><a href="long-term-support.html">Long-term support</a><a href="roadmap.html">Roadmap</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">GitHub ↗</a></nav></details></div></header>
-<main id="main">
-<section class="page-hero shell"><p class="eyebrow">Implementation and support</p><h1>Make the move in measured steps.</h1><p class="page-lead">PennyATS can be deployed by your team. The guides cover setup and migration, but a production rollout still needs an owner for infrastructure, data, and the hiring process.</p></section>
-<section class="section shell"><div class="section-intro"><p class="eyebrow">A practical rollout</p><h2>Four decisions before cutover.</h2></div><div class="benefit-list"><article><span>01</span><div><h3>Confirm product fit</h3><p>Compare the current feature inventory with the workflows and compliance needs your team cannot postpone. Test with fictional data first.</p></div></article><article><span>02</span><div><h3>Choose and secure the host</h3><p>Set up Postgres, persistent uploads, HTTPS, secrets, backups, and monitoring. Test that you can restore both database and files.</p></div></article><article><span>03</span><div><h3>Move current data carefully</h3><p>Preview the CSV import, map supported fields, and check duplicates. Historical activity, attachments, and every vendor field do not automatically transfer.</p></div></article><article><span>04</span><div><h3>Plan a reversible cutover</h3><p>Choose a final export time, update careers links, monitor new applications, and keep the old system available until the team signs off.</p></div></article></div></section>
-<section class="section section-sage"><div class="shell docs-layout"><div><h2>Use the maintained guides.</h2><p>These documents contain the current commands, limitations, and operator steps.</p></div><div class="link-stack"><a href="https://github.com/PennyATS/PennyATS/blob/main/docs/deploy-one-click.md"><strong>Hosted deployment</strong><span>Render blueprint and current platform status ↗</span></a><a href="https://github.com/PennyATS/PennyATS/blob/main/docs/deploy.md"><strong>Production deployment</strong><span>Configuration, backups, and updates ↗</span></a><a href="https://github.com/PennyATS/PennyATS/blob/main/docs/why-pennyats.md#moving-from-another-ats"><strong>Migration guide</strong><span>CSV fields, cutover, and rollback ↗</span></a><a href="long-term-support.html"><strong>Long-term support</strong><span>Operating responsibilities after launch →</span></a></div></div></section>
-</main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>PennyATS</span></a><p>Open recruiting infrastructure, in your hands.</p></div><div class="footer-links"><a href="features.html">Features</a><a href="use-cases.html">Use cases</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="get-started.html">Get started</a><a href="implementation.html">Implementation</a><a href="long-term-support.html">Long-term support</a><a href="roadmap.html">Roadmap</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">Source</a></div></div></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="A practical 4-phase rollout guide for PennyATS: fit evaluation, infrastructure hardening, CSV or workspace migration, and reversible careers cutover." />
+    <title>Implementation &amp; Rollout — PennyATS</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">MIT · OSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html" aria-current="page">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell">
+          <p class="eyebrow">Implementation &amp; Rollout</p>
+          <h1>Move to production in four reversible phases.</h1>
+          <p class="lead">
+            Whether you are adopting your first ATS or migrating active candidates off a hosted platform, assign a clear technical and recruiting owner before collecting real applicant records.
+          </p>
+          <div class="page-actions">
+            <a class="button button-primary" href="docs-deploy.html">Open deployment docs →</a>
+            <a class="button button-secondary" href="docs-schema.html#csv-migration">CSV migration specs</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <ol class="steps-list">
+            <li>
+              <strong>Validate workflow fit on synthetic data first.</strong>
+              Spin up PennyATS locally with <code>pnpm db:seed</code> (never on your production database) and walk a hiring manager, recruiter, and interviewer through stage changes, blind scorecards, and privacy exports. Confirm no deferred roadmap items block your team.
+            </li>
+            <li>
+              <strong>Harden hosting, TLS, RLS, and off-host backups.</strong>
+              Deploy behind HTTPS with <code>APP_URL</code>, strong <code>AUTH_SECRET</code>, restricted <code>APP_DATABASE_URL</code> (<code>pennyats_app</code>), and persistent <code>STORAGE_DIR</code>. Back up both Postgres and uploads off-host and rehearse a restore into a clean environment before importing candidates.
+            </li>
+            <li>
+              <strong>Create destination jobs &amp; run batched CSV imports.</strong>
+              Set up open roles, stage names, and interview templates first. Use <strong>Candidates → Import CSV</strong> (max 500 rows / 2 MB per file) to preview and import active applicants. Keep encrypted archives of your previous ATS for historical notes, scorecards, and attachments.
+            </li>
+            <li>
+              <strong>Execute a reversible careers page cutover.</strong>
+              Run a final delta CSV export, point <code>careers.acme.com</code> or <code>acme.com/careers</code> to PennyATS, verify <code>JobPosting</code> JSON-LD in Google’s Rich Results Test, and keep your previous ATS read-accessible until your team signs off.
+            </li>
+          </ol>
+
+          <div class="cta-band" style="margin-top: 48px;">
+            <div>
+              <h2>Ready for post-launch operations?</h2>
+              <p>Review the ongoing maintenance schedule for upgrades, cron jobs, and backup verification.</p>
+            </div>
+            <div class="cta-band-actions">
+              <a class="button button-emerald" href="long-term-support.html">Long-term support guide →</a>
+              <a class="button button-ghost-dark" href="docs-careers.html">Careers domain docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,15 +1,195 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12382f"><meta name="description" content="See where PennyATS fits: founders replacing spreadsheets, in-house recruiting teams, and technical teams building on an open ATS."><title>Use cases — PennyATS</title><link rel="stylesheet" href="styles.css"></head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="PennyATS home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>PennyATS</span></a><nav class="nav-links" aria-label="Main navigation"><a href="features.html">Features</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">GitHub ↗</a></nav><a class="button button-primary nav-cta" href="get-started.html">Get started →</a><details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu-links" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="features.html">Features</a><a href="use-cases.html">Use cases</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="get-started.html">Get started</a><a href="implementation.html">Implementation</a><a href="long-term-support.html">Long-term support</a><a href="roadmap.html">Roadmap</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">GitHub ↗</a></nav></details></div></header>
-<main id="main">
-<section class="page-hero shell"><p class="eyebrow">Use cases</p><h1>Hiring workflows you can make your own.</h1><p class="page-lead">PennyATS serves teams that want one place for jobs, applications, interviews, and reports, and are ready to operate their own software.</p></section>
-<section class="path-section shell"><div class="path-label"><span>01</span><strong>Founders and first hiring teams</strong></div><div class="path-body"><h2>Move beyond a spreadsheet.</h2><p>Publish roles, collect applications on a careers page, track each candidate through stages, and keep interview feedback attached to the record. Start with a local demo using fictional data before moving any real applicant information.</p><a class="inline-link dark-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/getting-started-hiring.md">Read the first-time hiring guide →</a></div></section>
-<section class="path-section shell"><div class="path-label"><span>02</span><strong>Internal recruiting teams</strong></div><div class="path-body"><h2>Give the team a shared process.</h2><p>Use hiring teams and job-level access, configurable stages, interview plans, scorecards, and reports. The pipeline and candidate history keep decisions visible to people with the right permissions.</p><a class="inline-link dark-link" href="features.html">See the product workflow →</a></div></section>
-<section class="path-section shell"><div class="path-label"><span>03</span><strong>Technical operations</strong></div><div class="path-body"><h2>Connect recruiting to your stack.</h2><p>Build against the scoped API, signed webhooks, MCP server, and documented workspace format. Self-hosting gives you infrastructure choice and the responsibility to maintain it.</p><a class="inline-link dark-link" href="docs.html">Explore the technical docs →</a></div></section>
-<section class="section section-sage"><div class="shell callout-row"><div><p class="eyebrow">Check fit before migrating</p><h2>Know the limits of the current import.</h2></div><div><p>CSV import covers current candidate and application data, not a complete historical migration from every ATS. Agency client portals, offer workflows, and e-signatures are not available today. Review the migration guide and roadmap for your needs.</p><a class="button button-primary" href="https://github.com/PennyATS/PennyATS/blob/main/docs/why-pennyats.md#moving-from-another-ats">Read the migration guide →</a></div></div></section>
-</main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>PennyATS</span></a><p>Open recruiting infrastructure, in your hands.</p></div><div class="footer-links"><a href="features.html">Features</a><a href="use-cases.html">Use cases</a><a href="why.html">Why PennyATS</a><a href="security.html">Security</a><a href="get-started.html">Get started</a><a href="implementation.html">Implementation</a><a href="long-term-support.html">Long-term support</a><a href="roadmap.html">Roadmap</a><a href="docs.html">Docs</a><a href="https://github.com/PennyATS/PennyATS">Source</a></div></div></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="See how PennyATS fits founders replacing spreadsheets, in-house recruiting teams enforcing blind scorecards, and technical ops teams integrating REST and MCP." />
+    <title>Use Cases — PennyATS</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">MIT · OSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html" aria-current="page">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell">
+          <p class="eyebrow">Use Cases</p>
+          <h1>Designed for teams ready to own their hiring stack.</h1>
+          <p class="lead">
+            Whether you are hiring your fifth engineer off a Notion board or wiring Claude and internal scheduling scripts into a 40-person recruiting loop, PennyATS scales without seat gates.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="bento-grid">
+            <article class="bento-card wide">
+              <div class="bento-copy">
+                <p class="eyebrow">01 · Founders &amp; First Recruiters</p>
+                <h3>Graduate from spreadsheets and shared inboxes without a $5k/yr contract.</h3>
+                <p>
+                  Once two or more people interview candidates across multiple roles, spreadsheets lose feedback and forget applicants. PennyATS gives you a real careers portal, email deduplication, stage boards, and GDPR/CCPA deletion tools in under an hour.
+                </p>
+                <p style="margin-top: 16px;">
+                  <a class="inline-link" href="docs.html#first-hour">Read the first-hour hiring guide →</a>
+                </p>
+              </div>
+              <div class="ui-window">
+                <div class="ui-window-bar"><span>setup-checklist · /settings/setup</span><span>Guided onboarding</span></div>
+                <div class="ui-window-body">
+                  <div class="ui-row"><span>1. Set company branding &amp; WCAG AA accent</span><span class="ui-pill green">Done ✓</span></div>
+                  <div class="ui-row"><span>2. Publish first open job to <code>/careers</code></span><span class="ui-pill green">Done ✓</span></div>
+                  <div class="ui-row"><span>3. Import spreadsheet CSV (up to 500 rows/batch)</span><span class="ui-pill green">Done ✓</span></div>
+                  <div class="ui-row"><span>4. Invite interviewers &amp; set stage scorecards</span><span class="ui-pill slate">Next step</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-copy">
+                <p class="eyebrow">02 · Internal Talent Teams</p>
+                <h3>Run structured loops with role &amp; job boundaries.</h3>
+                <p>
+                  Assign hiring managers, recruiters, coordinators, and interviewers per job. Keep executive searches confidential, gate compensation visibility, and enforce blind scorecard submission before debriefs.
+                </p>
+                <p style="margin-top: 16px;">
+                  <a class="inline-link" href="features.html">Explore pipeline &amp; loop features →</a>
+                </p>
+              </div>
+              <div class="ui-window">
+                <div class="ui-window-bar"><span>job-team · Confidential VP Engineering</span><span>Scoped access</span></div>
+                <div class="ui-window-body">
+                  <div class="ui-row"><span>Head of Talent &amp; Admin</span><span class="ui-pill green">Full visibility</span></div>
+                  <div class="ui-row"><span>Assigned Panelists (4)</span><span class="ui-pill amber">Blind scorecards</span></div>
+                  <div class="ui-row"><span>Unassigned Staff</span><span class="ui-pill slate">404 / Hidden by RLS</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-copy">
+                <p class="eyebrow">03 · Technical Recruiting Ops</p>
+                <h3>Automate sourcing, scheduling, and weekly briefs.</h3>
+                <p>
+                  Push prospects from CSV/sourcing tools with source attribution labels, book interviews from webhook triggers, and let Claude or Cursor summarize funnel bottlenecks in read-only MCP mode.
+                </p>
+                <p style="margin-top: 16px;">
+                  <a class="inline-link" href="docs-mcp.html#integrations">See working reference integrations →</a>
+                </p>
+              </div>
+              <div class="ui-window">
+                <div class="ui-window-bar"><span>examples/ · CI-verified TypeScript</span><span>Public surfaces</span></div>
+                <div class="ui-window-body">
+                  <div class="ui-row"><span><code>examples/sourcing</code></span><span class="ui-pill green">POST /candidates</span></div>
+                  <div class="ui-row"><span><code>examples/scheduler</code></span><span class="ui-pill green">Webhook + PATCH</span></div>
+                  <div class="ui-row"><span><code>examples/ai-assistant</code></span><span class="ui-pill green">MCP stdio triage</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout callout-warn" style="margin-top: 36px;">
+            <strong>Where PennyATS is not a fit today</strong>
+            <p>
+              External recruiting agencies needing client submission portals (<a href="https://github.com/PennyATS/PennyATS/issues/24">#24</a>), teams requiring native offer-letter e-signatures, or organizations without an owner for Postgres backups and server updates should evaluate a managed SaaS ATS or wait for those roadmap items.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="PennyATS Open Data Schema v1.0.0 workspace JSON export and import, SemVer compatibility guarantees, and step-by-step CSV migration from Greenhouse, Ashby, or spreadsheets." />
+    <title>Open Data Schema &amp; Migration — PennyATS Docs</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">DOCS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <details class="docs-mobile-nav">
+        <summary>Docs navigation · Open Schema &amp; Migration</summary>
+        <nav class="docs-mobile-links" aria-label="Documentation pages">
+          <a href="docs.html">Quickstart &amp; Overview</a>
+          <a href="docs-deploy.html">Deployment &amp; Env Reference</a>
+          <a href="docs-careers.html">Careers Page &amp; Domains</a>
+          <a href="docs-api.html">REST API &amp; Webhooks</a>
+          <a href="docs-mcp.html">MCP Server &amp; Integrations</a>
+          <a href="docs-schema.html" aria-current="page">Open Data Schema &amp; Migration</a>
+          <a href="docs-security.html">Postgres RLS, Auth &amp; Compliance</a>
+        </nav>
+      </details>
+
+      <aside class="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs.html">Quickstart &amp; Overview</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Deploy &amp; Operate</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-deploy.html">Docker &amp; Hosted Deploy</a></li>
+            <li><a href="docs-careers.html">Careers Page &amp; Domains</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Developer Platform</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-api.html">REST API &amp; Webhooks</a></li>
+            <li><a href="docs-mcp.html">MCP Server &amp; Agents</a></li>
+            <li><a href="docs-schema.html" aria-current="page">Open Schema &amp; Migration</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Security &amp; Governance</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-security.html">RLS, 2FA &amp; Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main id="main" class="docs-article">
+        <header class="docs-header">
+          <div class="docs-meta-bar">
+            <div class="docs-breadcrumb">Docs / Developer Platform / <span>Open Schema &amp; Migration</span></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/schema/README.md">docs/schema/README.md ↗</a>
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/why-pennyats.md">docs/why-pennyats.md ↗</a>
+            </div>
+          </div>
+          <h1>Open Data Schema &amp; Migration</h1>
+          <p class="lead">
+            PennyATS defines a documented, SemVer-governed JSON Schema (<code>v1.0.0</code>, draft 2020-12) for moving workspaces between instances, feeding analytics warehouses, or converting legacy ATS exports.
+          </p>
+        </header>
+
+        <section class="docs-section" id="export-import">
+          <h2>Workspace export &amp; idempotent import</h2>
+          <p>
+            Administrators can download a full workspace export from <strong>Admin → Privacy → Download all hiring data</strong> or run the CLI against <code>DATABASE_URL</code>:
+          </p>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Export &amp; import open-format JSON</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">pnpm</span> data:export <span class="tok-flag">--out</span> pennyats-export.json
+<span class="tok-kw">pnpm</span> data:import pennyats-export.json</code></pre>
+          </div>
+
+          <ul>
+            <li><strong>Single-transaction safety:</strong> Invalid references roll back cleanly without partial writes.</li>
+            <li><strong>Idempotent reruns:</strong> Existing UUIDs are skipped; existing candidate emails merge cleanly; colliding job slugs rename to <code>&lt;slug&gt;-imported</code>; missing teammates are created as deactivated users with no password so historical authorship survives.</li>
+            <li><strong>CI column coverage guard:</strong> Adding any column or table to <code>@pennyats/db</code> fails unit tests until explicitly mapped or documented in <code>packages/schema/src/coverage.ts</code>.</li>
+          </ul>
+        </section>
+
+        <section class="docs-section" id="document-shape">
+          <h2>Document shape &amp; covered entities</h2>
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">json</span> <span>pennyats-export v1.0.0 structure</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>{
+  <span class="tok-prop">"format"</span>: <span class="tok-str">"pennyats-export"</span>,
+  <span class="tok-prop">"schema_version"</span>: <span class="tok-str">"1.0.0"</span>,
+  <span class="tok-prop">"exported_at"</span>: <span class="tok-str">"2026-11-26T18:00:00.000Z"</span>,
+  <span class="tok-prop">"people"</span>: [{ <span class="tok-prop">"email"</span>: <span class="tok-str">"dana@example.com"</span>, <span class="tok-prop">"name"</span>: <span class="tok-str">"Dana Lee"</span>, <span class="tok-prop">"role"</span>: <span class="tok-str">"interviewer"</span> }],
+  <span class="tok-prop">"jobs"</span>: [{ <span class="tok-prop">"id"</span>: <span class="tok-str">"..."</span>, <span class="tok-prop">"title"</span>: <span class="tok-str">"Senior Backend Engineer"</span>, <span class="tok-prop">"stages"</span>: [] }],
+  <span class="tok-prop">"candidates"</span>: [{ <span class="tok-prop">"id"</span>: <span class="tok-str">"..."</span>, <span class="tok-prop">"full_name"</span>: <span class="tok-str">"Ada Lovelace"</span>, <span class="tok-prop">"email"</span>: <span class="tok-str">"ada@example.com"</span> }],
+  <span class="tok-prop">"applications"</span>: [{ <span class="tok-prop">"id"</span>: <span class="tok-str">"..."</span>, <span class="tok-prop">"status"</span>: <span class="tok-str">"active"</span>, <span class="tok-prop">"events"</span>: [{ <span class="tok-prop">"type"</span>: <span class="tok-str">"stage_changed"</span> }] }],
+  <span class="tok-prop">"interviews"</span>: [],
+  <span class="tok-prop">"scorecards"</span>: [],
+  <span class="tok-prop">"notes"</span>: []
+}</code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Entity</th>
+                  <th scope="col">Included in Schema v1.0.0</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>people</code></td><td>Email, display name, role preset (never password hashes, sessions, or MFA secrets).</td></tr>
+                <tr><td><code>jobs</code></td><td>All job fields including compensation, internal notes, ordered stages, and hiring team emails.</td></tr>
+                <tr><td><code>candidates</code></td><td>Profile fields, tags, resume filename, extracted resume text, and privacy consent timestamp.</td></tr>
+                <tr><td><code>applications</code></td><td>Current stage, status, rejection reason, <code>stage_changed</code> history events, and phone-screen notes.</td></tr>
+                <tr><td><code>interviews</code> &amp; <code>scorecards</code></td><td>Schedule, panel emails, attribute ratings, recommendations, and written summaries.</td></tr>
+                <tr><td><em>Excluded from v1</em></td><td>Raw resume file bytes, email delivery logs, scheduling links, voluntary EEO rows, and workspace settings.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="csv-migration">
+          <div class="docs-section-head">
+            <h2>Moving from spreadsheets, Greenhouse, or Ashby (CSV)</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/why-pennyats.md#moving-from-another-ats">Migration guide ↗</a>
+          </div>
+          <p>
+            For current candidate and application rows from spreadsheets or another ATS, use <strong>Candidates → Import CSV</strong>:
+          </p>
+          <ol class="steps-list">
+            <li><strong>Export UTF-8 CSV (one row per application):</strong> Supported columns include <code>name</code> (required), <code>email</code> (required), <code>phone</code>, <code>linkedin_url</code>, <code>location</code>, <code>source</code>, <code>job_title</code>, <code>stage</code>, <code>status</code>, and <code>applied_at</code>.</li>
+            <li><strong>Create matching jobs &amp; stages first:</strong> Destination job titles and stage names must exist in PennyATS before importing (or pick a single destination job). Take a database backup first, as CSV import has no automatic undo.</li>
+            <li><strong>Preview &amp; import in 500-row batches:</strong> Files are capped at <strong>2 MB and 500 data rows</strong> per upload. Existing candidate+job pairs are skipped safely on rerun.</li>
+            <li><strong>Archive source history separately:</strong> CSV import does not carry resume files, historical stage transitions, notes, or scorecards — retain an encrypted archive of your previous ATS for historical records.</li>
+          </ol>
+        </section>
+
+        <nav class="docs-pager" aria-label="Documentation pagination">
+          <a href="docs-mcp.html">
+            <small>← Previous</small>
+            <strong>MCP Server &amp; Integrations</strong>
+          </a>
+          <a class="next" href="docs-security.html">
+            <small>Next guide →</small>
+            <strong>Postgres RLS, Auth &amp; Compliance</strong>
+          </a>
+        </nav>
+      </main>
+
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">On this page</div>
+        <ul>
+          <li><a href="#export-import">Export &amp; import CLI</a></li>
+          <li><a href="#document-shape">JSON shape &amp; entities</a></li>
+          <li><a href="#csv-migration">CSV migration steps</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

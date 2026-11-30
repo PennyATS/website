@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="PennyATS REST API (/api/v1) and signed webhooks reference: user-bound pats_ keys, 18 scopes, endpoints table, error codes, pagination, and HMAC verification." />
+    <title>REST API &amp; Signed Webhooks — PennyATS Docs</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">DOCS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <details class="docs-mobile-nav">
+        <summary>Docs navigation · REST API &amp; Webhooks</summary>
+        <nav class="docs-mobile-links" aria-label="Documentation pages">
+          <a href="docs.html">Quickstart &amp; Overview</a>
+          <a href="docs-deploy.html">Deployment &amp; Env Reference</a>
+          <a href="docs-careers.html">Careers Page &amp; Domains</a>
+          <a href="docs-api.html" aria-current="page">REST API &amp; Webhooks</a>
+          <a href="docs-mcp.html">MCP Server &amp; Integrations</a>
+          <a href="docs-schema.html">Open Data Schema &amp; Migration</a>
+          <a href="docs-security.html">Postgres RLS, Auth &amp; Compliance</a>
+        </nav>
+      </details>
+
+      <aside class="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs.html">Quickstart &amp; Overview</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Deploy &amp; Operate</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-deploy.html">Docker &amp; Hosted Deploy</a></li>
+            <li><a href="docs-careers.html">Careers Page &amp; Domains</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Developer Platform</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-api.html" aria-current="page">REST API &amp; Webhooks</a></li>
+            <li><a href="docs-mcp.html">MCP Server &amp; Agents</a></li>
+            <li><a href="docs-schema.html">Open Schema &amp; Migration</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Security &amp; Governance</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-security.html">RLS, 2FA &amp; Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main id="main" class="docs-article">
+        <header class="docs-header">
+          <div class="docs-meta-bar">
+            <div class="docs-breadcrumb">Docs / Developer Platform / <span>REST API &amp; Webhooks</span></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/api.md">docs/api.md ↗</a>
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/api/openapi.json">openapi.json ↗</a>
+            </div>
+          </div>
+          <h1>REST API &amp; Signed Webhooks</h1>
+          <p class="lead">
+            PennyATS exposes a public JSON API under <code>/api/v1</code> generated from strict Zod schemas and served as OpenAPI 3.1 at <code>/api/v1/openapi.json</code>. Unlimited keys, 300 req/min default per key, zero seat gates.
+          </p>
+        </header>
+
+        <section class="docs-section" id="authentication">
+          <h2>Authentication &amp; user-bound API keys</h2>
+          <p>
+            Create API keys under <strong>Settings → API and webhooks</strong>. Every key acts on behalf of one specific teammate and stores only its SHA-256 hash plus an 8-character prefix (<code>pats_1a2b3c4d_…</code>).
+          </p>
+          <ul>
+            <li><strong>Dual authorization check:</strong> A request succeeds only when the key holds the route’s scope <em>and</em> its teammate’s role/job team grants the underlying permission.</li>
+            <li><strong>Identical visibility rules:</strong> Interviewer keys return <code>404</code> for unassigned jobs, and <code>GET /applications/{id}/scorecards</code> hides peer scorecards (returning <code>hidden_count</code>) until the key’s user submits their own.</li>
+            <li><strong>Agent attribution:</strong> Pass <code>X-PennyATS-Agent: &lt;name&gt;</code> so writes appear in the audit log with <code>actor_type: "agent"</code>.</li>
+          </ul>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Verify key identity &amp; granted scopes</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">curl</span> <span class="tok-flag">-H</span> <span class="tok-str">"Authorization: Bearer $PENNYATS_API_KEY"</span> \
+  https://ats.example.com/api/v1/me</code></pre>
+          </div>
+        </section>
+
+        <section class="docs-section" id="scopes">
+          <h2>API scopes &amp; underlying permissions</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Scope</th>
+                  <th scope="col">Allows the key to</th>
+                  <th scope="col">Required user permission</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>jobs:read</code></td><td>List and view visible jobs</td><td><code>jobs.view</code></td></tr>
+                <tr><td><code>jobs:write</code></td><td>Create and edit jobs</td><td><code>jobs.create</code>, <code>jobs.edit</code></td></tr>
+                <tr><td><code>stages:read</code></td><td>View a job’s pipeline stages</td><td><code>jobs.view</code></td></tr>
+                <tr><td><code>stages:write</code></td><td>Add pipeline stages</td><td><code>jobs.edit</code></td></tr>
+                <tr><td><code>candidates:read</code></td><td>Search and view candidates</td><td><code>candidates.view</code></td></tr>
+                <tr><td><code>candidates:write</code></td><td>Add candidates</td><td><code>candidates.create</code></td></tr>
+                <tr><td><code>candidates:delete</code></td><td>Permanently delete candidates</td><td><code>privacy.delete</code> (Admin)</td></tr>
+                <tr><td><code>applications:read</code></td><td>List and view applications</td><td><code>applications.view</code></td></tr>
+                <tr><td><code>applications:write</code></td><td>Create applications, move stages, hire, reject, withdraw, reopen</td><td><code>applications.move</code></td></tr>
+                <tr><td><code>scorecards:read</code></td><td>Read scorecards (blind rule enforced)</td><td><code>scorecards.view</code></td></tr>
+                <tr><td><code>scorecards:write</code></td><td>Submit scorecards as the key’s user</td><td><code>scorecards.submit</code></td></tr>
+                <tr><td><code>notes:read</code> / <code>notes:write</code></td><td>Read and create candidate notes</td><td><code>notes.view</code> / <code>notes.write</code></td></tr>
+                <tr><td><code>tags:read</code> / <code>tags:write</code></td><td>Read, add, and remove candidate tags</td><td><code>candidates.view</code> / <code>candidates.edit</code></td></tr>
+                <tr><td><code>interviews:read</code> / <code>interviews:write</code></td><td>View, add, schedule, complete, cancel, and restore interviews</td><td><code>interviews.view</code> / <code>interviews.schedule</code></td></tr>
+                <tr><td><code>reports:read</code></td><td>Run recruiting report tables</td><td><code>reports.view</code></td></tr>
+                <tr><td><code>templates:read</code> / <code>emails:send</code></td><td>List templates, draft emails, and send candidate template emails</td><td><code>templates.view</code> / <code>email.send</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="endpoints">
+          <h2>Endpoints reference (<code>/api/v1</code>)</h2>
+          <p>
+            All payloads use <code>snake_case</code> JSON and ISO 8601 UTC timestamps, reject unknown fields strictly, and return cursor-paginated lists <code>{ "data": [...], "next_cursor": "..." }</code> (<code>limit</code> 1–100, default 25).
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Methods</th>
+                  <th scope="col">Path</th>
+                  <th scope="col">Scopes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="method method-get">GET</span></td>
+                  <td><code>/api/v1/me</code></td>
+                  <td><em>none</em></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/jobs</code></td>
+                  <td><code>jobs:read</code>, <code>jobs:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-patch">PATCH</span></td>
+                  <td><code>/api/v1/jobs/{id}</code></td>
+                  <td><code>jobs:read</code>, <code>jobs:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/jobs/{id}/stages</code></td>
+                  <td><code>stages:read</code>, <code>stages:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/candidates</code></td>
+                  <td><code>candidates:read</code>, <code>candidates:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-delete">DELETE</span></td>
+                  <td><code>/api/v1/candidates/{id}</code></td>
+                  <td><code>candidates:read</code>, <code>candidates:delete</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span><span class="method method-delete">DELETE</span></td>
+                  <td><code>/api/v1/candidates/{id}/tags</code> &amp; <code>/tags/{tag}</code></td>
+                  <td><code>tags:read</code>, <code>tags:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/candidates/{id}/notes</code></td>
+                  <td><code>notes:read</code>, <code>notes:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/applications</code> &amp; <code>/applications/{id}</code></td>
+                  <td><code>applications:read</code>, <code>applications:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/applications/{id}/move</code> &amp; <code>/status</code></td>
+                  <td><code>applications:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/applications/{id}/scorecards</code></td>
+                  <td><code>scorecards:read</code>, <code>scorecards:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span><span class="method method-patch">PATCH</span></td>
+                  <td><code>/api/v1/applications/{id}/interviews</code> &amp; <code>/interviews/{id}</code></td>
+                  <td><code>interviews:read</code>, <code>interviews:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
+                  <td><code>/api/v1/email-templates</code>, <code>/email-drafts</code>, <code>/emails</code></td>
+                  <td><code>templates:read</code>, <code>emails:send</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span></td>
+                  <td><code>/api/v1/reports/{table}</code></td>
+                  <td><code>reports:read</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Example requests</h3>
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Boolean candidate search, creation, stage move &amp; rejection</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-cm"># Boolean search for active backend candidates</span>
+<span class="tok-kw">curl</span> <span class="tok-flag">-G -H</span> <span class="tok-str">"Authorization: Bearer $KEY"</span> https://ats.example.com/api/v1/candidates \
+  <span class="tok-flag">--data-urlencode</span> <span class="tok-str">'q=rust OR go'</span> <span class="tok-flag">-d</span> tag=backend <span class="tok-flag">-d</span> status=active <span class="tok-flag">-d</span> limit=50
+
+<span class="tok-cm"># Add candidate to job (credits key source label unless overridden)</span>
+<span class="tok-kw">curl</span> <span class="tok-flag">-X POST -H</span> <span class="tok-str">"Authorization: Bearer $KEY"</span> <span class="tok-flag">-H</span> <span class="tok-str">"Content-Type: application/json"</span> \
+  https://ats.example.com/api/v1/candidates \
+  <span class="tok-flag">-d</span> <span class="tok-str">'{"job_id": "…", "full_name": "Ada Lovelace", "email": "ada@example.com", "source": "Referral"}'</span>
+
+<span class="tok-cm"># Reject application with a standard rejection reason</span>
+<span class="tok-kw">curl</span> <span class="tok-flag">-X POST -H</span> <span class="tok-str">"Authorization: Bearer $KEY"</span> <span class="tok-flag">-H</span> <span class="tok-str">"Content-Type: application/json"</span> \
+  https://ats.example.com/api/v1/applications/$OTHER/status \
+  <span class="tok-flag">-d</span> <span class="tok-str">'{"status": "rejected", "reason": "Not enough relevant experience", "note": "Revisit in a year"}'</span></code></pre>
+          </div>
+        </section>
+
+        <section class="docs-section" id="errors">
+          <h2>Error envelope &amp; status codes</h2>
+          <p>
+            Every error returns <code>{ "error": { "code": "...", "message": "..." } }</code>:
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">HTTP</th>
+                  <th scope="col"><code>error.code</code></th>
+                  <th scope="col">Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>400</code></td><td><code>invalid_request</code></td><td>Body or query failed Zod schema validation (see <code>details</code> array).</td></tr>
+                <tr><td><code>401</code></td><td><code>unauthorized</code></td><td>Missing, malformed, expired, or revoked key, or deactivated user.</td></tr>
+                <tr><td><code>403</code></td><td><code>missing_scope</code> / <code>forbidden</code></td><td>Key lacks the route scope, or the acting user lacks role permission.</td></tr>
+                <tr><td><code>404</code></td><td><code>not_found</code></td><td>Record does not exist or is invisible to the key’s acting user.</td></tr>
+                <tr><td><code>409</code></td><td><code>conflict</code></td><td>Duplicate application, overlapping interview slot, or already in target stage.</td></tr>
+                <tr><td><code>422</code></td><td><code>unprocessable</code></td><td>Violates domain workflow rules (e.g. moving a rejected application or missing SMTP).</td></tr>
+                <tr><td><code>429</code></td><td><code>rate_limited</code></td><td>Exceeded <code>API_RATE_LIMIT_PER_MINUTE</code> (default 300/min); inspect <code>Retry-After</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="webhooks">
+          <h2>Signed webhooks &amp; signature verification</h2>
+          <p>
+            Configure endpoints under <strong>Settings → API and webhooks</strong> for <code>application.created</code>, <code>application.stage_changed</code>, and <code>scorecard.submitted</code>. Events queue inside the same Postgres transaction as the mutation and retry up to 8 times with exponential backoff (<code>30s</code> → <code>64m</code>).
+          </p>
+
+          <div class="callout callout-security">
+            <strong>Thin privacy-preserving payloads</strong>
+            <p>
+              Webhook bodies contain UUIDs and stage names only — never candidate names, emails, phone numbers, or scorecard text. Receivers fetch only what they need via <code>/api/v1</code> using a narrowly scoped key.
+            </p>
+          </div>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">json</span> <span>Example application.stage_changed webhook body</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>{
+  <span class="tok-prop">"id"</span>: <span class="tok-str">"3f1c8e2a-..."</span>,
+  <span class="tok-prop">"type"</span>: <span class="tok-str">"application.stage_changed"</span>,
+  <span class="tok-prop">"created_at"</span>: <span class="tok-str">"2026-11-26T18:04:11.201Z"</span>,
+  <span class="tok-prop">"data"</span>: {
+    <span class="tok-prop">"application_id"</span>: <span class="tok-str">"..."</span>,
+    <span class="tok-prop">"candidate_id"</span>: <span class="tok-str">"..."</span>,
+    <span class="tok-prop">"job_id"</span>: <span class="tok-str">"..."</span>,
+    <span class="tok-prop">"from_stage_id"</span>: <span class="tok-str">"..."</span>,
+    <span class="tok-prop">"to_stage_id"</span>: <span class="tok-str">"..."</span>,
+    <span class="tok-prop">"to_stage_name"</span>: <span class="tok-str">"Onsite"</span>
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">ts</span> <span>Verify PennyATS-Signature (t=&lt;unix&gt;,v1=&lt;hmac&gt;)</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> { createHmac, timingSafeEqual } <span class="tok-kw">from</span> <span class="tok-str">"node:crypto"</span>;
+
+<span class="tok-kw">export function</span> <span class="tok-fn">verify</span>(secret: string, rawBody: string, header: string, toleranceSeconds = <span class="tok-num">300</span>): boolean {
+  <span class="tok-kw">const</span> parts = Object.<span class="tok-fn">fromEntries</span>(header.<span class="tok-fn">split</span>(<span class="tok-str">","</span>).<span class="tok-fn">map</span>((p) =&gt; p.<span class="tok-fn">split</span>(<span class="tok-str">"="</span>, <span class="tok-num">2</span>)));
+  <span class="tok-kw">const</span> t = <span class="tok-fn">Number</span>(parts.t);
+  <span class="tok-kw">if</span> (!Number.<span class="tok-fn">isInteger</span>(t) || Math.<span class="tok-fn">abs</span>(Date.<span class="tok-fn">now</span>() / <span class="tok-num">1000</span> - t) &gt; toleranceSeconds) <span class="tok-kw">return false</span>;
+  <span class="tok-kw">const</span> expected = Buffer.<span class="tok-fn">from</span>(<span class="tok-fn">createHmac</span>(<span class="tok-str">"sha256"</span>, secret).<span class="tok-fn">update</span>(`${t}.${rawBody}`).<span class="tok-fn">digest</span>(<span class="tok-str">"hex"</span>));
+  <span class="tok-kw">const</span> given = Buffer.<span class="tok-fn">from</span>(parts.v1 ?? <span class="tok-str">""</span>);
+  <span class="tok-kw">return</span> expected.length === given.length &amp;&amp; <span class="tok-fn">timingSafeEqual</span>(expected, given);
+}</code></pre>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Documentation pagination">
+          <a href="docs-careers.html">
+            <small>← Previous</small>
+            <strong>Careers Page &amp; Custom Domains</strong>
+          </a>
+          <a class="next" href="docs-mcp.html">
+            <small>Next guide →</small>
+            <strong>MCP Server &amp; Integrations</strong>
+          </a>
+        </nav>
+      </main>
+
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">On this page</div>
+        <ul>
+          <li><a href="#authentication">Keys &amp; authentication</a></li>
+          <li><a href="#scopes">Scopes &amp; permissions</a></li>
+          <li><a href="#endpoints">Endpoints reference</a></li>
+          <li><a href="#errors">Error status codes</a></li>
+          <li><a href="#webhooks">Signed webhooks</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

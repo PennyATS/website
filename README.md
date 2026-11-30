@@ -1,14 +1,15 @@
 # PennyATS website
 
-An independently deployable, static public website for PennyATS. The site uses HTML and CSS, with no live ATS database or client-side credentials.
+An independently deployable, static public website and SaaS-style documentation hub for PennyATS. The site uses HTML, CSS, and lightweight progressive-enhancement JavaScript (`public/site.js`), with no live ATS database or client-side credentials.
 
 ## Local preview
 
-From this repository, run `npm run start` and open `http://127.0.0.1:4173/`. Set `PORT` to use another port. Run `npm run check` to check local links, images, page metadata, and the supplied design references. The preview server binds to your computer only and needs no npm dependencies.
+From this repository, run `npm run start` and open `http://127.0.0.1:4173/`. Set `PORT` to use another port. Run `npm run check` to check local links, anchors, images, page metadata, and the supplied design references. The preview server binds to your computer only and needs no npm dependencies.
 
 ## Pages
 
-Home, features, use cases, why PennyATS, security and trust, roadmap, documentation, get started, implementation and support, and long-term support.
+- **Marketing & evaluation:** Home (`index.html`), Features (`features.html`), Use Cases (`use-cases.html`), Why PennyATS (`why.html`), Security & Trust (`security.html`), Roadmap (`roadmap.html`), Get Started (`get-started.html`), Implementation (`implementation.html`), and Long-Term Support (`long-term-support.html`).
+- **In-site SaaS documentation hub:** Quickstart & Overview (`docs.html`), Deployment & Env Reference (`docs-deploy.html`), Careers Page & Domains (`docs-careers.html`), REST API & Webhooks (`docs-api.html`), MCP Server & Integrations (`docs-mcp.html`), Open Data Schema & Migration (`docs-schema.html`), and Postgres RLS, Auth & Compliance (`docs-security.html`) — each pairing inline code blocks and reference tables with direct GitHub source links.
 
 ## Content rules
 
@@ -31,4 +32,4 @@ Choose a production domain and host, then add canonical metadata, a sitemap, and
 
 ## Tracking
 
-Website [foundation issue #2](https://github.com/PennyATS/website/issues/2) and [site completion issue #4](https://github.com/PennyATS/website/issues/4) are on the PennyATS roadmap board in **In Progress**. The implementation is proposed in [PR #3](https://github.com/PennyATS/website/pull/3).
+Website [foundation issue #2](https://github.com/PennyATS/website/issues/2), [site completion issue #4](https://github.com/PennyATS/website/issues/4), [visual overhaul issue #8](https://github.com/PennyATS/website/issues/8), and [in-site SaaS documentation hub issue #9](https://github.com/PennyATS/website/issues/9) are tracked on the PennyATS roadmap board in **In Progress**. The implementation is proposed in [PR #3](https://github.com/PennyATS/website/pull/3).

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="PennyATS PostgreSQL row-level security (pennyats_app NOBYPASSRLS), TOTP 2FA &amp; AES-256-GCM keyring rotation, Sigstore release verification, and compliance boundaries." />
+    <title>Postgres RLS, Auth &amp; Compliance — PennyATS Docs</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">DOCS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <details class="docs-mobile-nav">
+        <summary>Docs navigation · Postgres RLS, Auth &amp; Compliance</summary>
+        <nav class="docs-mobile-links" aria-label="Documentation pages">
+          <a href="docs.html">Quickstart &amp; Overview</a>
+          <a href="docs-deploy.html">Deployment &amp; Env Reference</a>
+          <a href="docs-careers.html">Careers Page &amp; Domains</a>
+          <a href="docs-api.html">REST API &amp; Webhooks</a>
+          <a href="docs-mcp.html">MCP Server &amp; Integrations</a>
+          <a href="docs-schema.html">Open Data Schema &amp; Migration</a>
+          <a href="docs-security.html" aria-current="page">Postgres RLS, Auth &amp; Compliance</a>
+        </nav>
+      </details>
+
+      <aside class="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs.html">Quickstart &amp; Overview</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Deploy &amp; Operate</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-deploy.html">Docker &amp; Hosted Deploy</a></li>
+            <li><a href="docs-careers.html">Careers Page &amp; Domains</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Developer Platform</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-api.html">REST API &amp; Webhooks</a></li>
+            <li><a href="docs-mcp.html">MCP Server &amp; Agents</a></li>
+            <li><a href="docs-schema.html">Open Schema &amp; Migration</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Security &amp; Governance</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-security.html" aria-current="page">RLS, 2FA &amp; Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main id="main" class="docs-article">
+        <header class="docs-header">
+          <div class="docs-meta-bar">
+            <div class="docs-breadcrumb">Docs / Security &amp; Governance / <span>RLS, Auth &amp; Compliance</span></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/rls.md">docs/rls.md ↗</a>
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/account-security.md">account-security.md ↗</a>
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/compliance.md">compliance.md ↗</a>
+            </div>
+          </div>
+          <h1>Postgres RLS, Account Security &amp; Compliance</h1>
+          <p class="lead">
+            Defense-in-depth row-level policies in PostgreSQL, TOTP two-factor authentication with versioned AES-256-GCM keyrings, keyless Sigstore verification, and honest compliance boundaries.
+          </p>
+        </header>
+
+        <section class="docs-section" id="rls">
+          <div class="docs-section-head">
+            <h2>PostgreSQL Row-Level Security (RLS)</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/rls.md">docs/rls.md ↗</a>
+          </div>
+          <p>
+            While application code checks every request via <code>can(user, permission)</code>, configuring <code>APP_DATABASE_URL</code> enforces the same job, confidential-role, phone-screen, and blind-scorecard boundaries inside PostgreSQL itself.
+          </p>
+          <ul>
+            <li><strong>Two database roles:</strong> Migrations and host scripts connect as the table owner (<code>DATABASE_URL</code>). The web server connects as <code>pennyats_app</code> (<code>LOGIN NOSUPERUSER NOBYPASSRLS</code>).</li>
+            <li><strong>Transaction-local actor context:</strong> Every statement sets <code>pennyats.actor_id</code> and <code>pennyats.flags</code> inside a short transaction, making PgBouncer, Supavisor, and Neon transaction poolers safe against cross-request leakage.</li>
+            <li><strong>Covered tables:</strong> <code>jobs</code>, <code>stages</code>, <code>candidates</code>, <code>applications</code>, <code>application_notes</code>, <code>notes</code>, <code>scorecards</code>, <code>interviews</code>, <code>interview_interviewers</code>, booking/availability tables, <code>activity</code>, <code>emails</code>, <code>scheduling_deliveries</code>, <code>user_mfa</code>, and isolated EEO responses.</li>
+          </ul>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">sh</span> <span>Provision pennyats_app role on bring-your-own Postgres</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-cm"># Run as table owner during deploy / upgrade</span>
+DATABASE_URL=postgres://owner:...@host/db <span class="tok-kw">pnpm</span> db:migrate
+DATABASE_URL=postgres://owner:...@host/db APP_DB_PASSWORD=<span class="tok-str">'long-random-secret'</span> <span class="tok-kw">pnpm</span> db:app-role
+
+<span class="tok-cm"># Configure the web application to connect strictly as pennyats_app</span>
+APP_DATABASE_URL=postgres://pennyats_app:&lt;password&gt;@host/db</code></pre>
+          </div>
+        </section>
+
+        <section class="docs-section" id="account-security">
+          <div class="docs-section-head">
+            <h2>Active sessions &amp; TOTP two-factor authentication</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/account-security.md">docs/account-security.md ↗</a>
+          </div>
+          <p>
+            Passwords use Node’s built-in <code>scrypt</code>, session cookies store SHA-256 hashes only, and users can revoke individual or all other active sessions under <strong>Admin / More → Active sessions</strong>.
+          </p>
+          <ul>
+            <li><strong>TOTP 2FA &amp; recovery codes:</strong> Users enroll authenticator apps under <strong>Account security</strong>, confirming a live 6-digit code before activation and receiving <strong>10 single-use SHA-256-hashed recovery codes</strong>.</li>
+            <li><strong>Replay &amp; brute-force guards:</strong> Accepted TOTP steps record monotonically (<code>last_used_step</code>); MFA challenges expire after 5 minutes or 5 failed attempts; disabling MFA requires password reauthentication within 10 minutes plus a valid second factor.</li>
+            <li><strong>Optional dedicated MFA keyring:</strong> Rotate AES-256-GCM encryption keys independently of <code>AUTH_SECRET</code>:</li>
+          </ul>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">ini</span> <span>Independent TOTP secret keyring (.env)</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>PENNYATS_MFA_KEYS=mfa2026=&lt;32-random-bytes-base64url&gt;
+PENNYATS_MFA_ACTIVE_KEY=mfa2026</code></pre>
+          </div>
+        </section>
+
+        <section class="docs-section" id="release-verification">
+          <div class="docs-section-head">
+            <h2>Verifying signed releases &amp; SBOMs</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/SECURITY.md#verifying-a-release">SECURITY.md ↗</a>
+          </div>
+          <p>
+            Verify container images and release archives with Sigstore <code>cosign</code> 2.x+ and the GitHub CLI before deploying:
+          </p>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">sh</span> <span>Verify Sigstore OIDC signature, provenance &amp; SPDX SBOM</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>TAG=v0.1.0
+IDENTITY=<span class="tok-str">"https://github.com/PennyATS/PennyATS/.github/workflows/release.yml@refs/tags/$TAG"</span>
+ISSUER=https://token.actions.githubusercontent.com
+
+<span class="tok-kw">cosign</span> verify <span class="tok-str">"ghcr.io/pennyats/pennyats:${TAG#v}"</span> \
+  <span class="tok-flag">--certificate-identity</span> <span class="tok-str">"$IDENTITY"</span> <span class="tok-flag">--certificate-oidc-issuer</span> <span class="tok-str">"$ISSUER"</span>
+<span class="tok-kw">gh</span> attestation verify <span class="tok-str">"oci://ghcr.io/pennyats/pennyats:${TAG#v}"</span> <span class="tok-flag">--repo</span> PennyATS/PennyATS
+<span class="tok-kw">gh</span> attestation verify <span class="tok-str">"oci://ghcr.io/pennyats/pennyats:${TAG#v}"</span> <span class="tok-flag">--repo</span> PennyATS/PennyATS \
+  <span class="tok-flag">--predicate-type</span> https://spdx.dev/Document/v2.3</code></pre>
+          </div>
+        </section>
+
+        <section class="docs-section" id="compliance">
+          <div class="docs-section-head">
+            <h2>Compliance tools &amp; operator responsibilities</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/compliance.md">docs/compliance.md ↗</a>
+          </div>
+          <p>
+            PennyATS provides technical recordkeeping and privacy primitives, not legal advice, bias audits, or compliance certifications (and makes no HIPAA suitability claim):
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Built into PennyATS</th>
+                  <th scope="col">Operator responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GDPR / CCPA requests</th>
+                  <td>Candidate JSON export, cascade deletion, <code>pnpm privacy:purge</code>, and ledger at <code>/compliance/requests</code>.</td>
+                  <td>Verify requester identity, calculate statutory due dates, deliver raw resume files if required, and expire off-host backups.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Voluntary EEO collection</th>
+                  <td>Off by default (<code>EEO_COLLECTION_ENABLED=false</code>). Stored in an RLS-blocked table inaccessible to hiring reviewers.</td>
+                  <td>Review local legal requirements before enabling and restrict access to individual candidate exports.</td>
+                </tr>
+                <tr>
+                  <th scope="row">NYC Local Law 144 &amp; AI</th>
+                  <td>AI off by default; feedback prompt instructs the model not to recommend hiring decisions.</td>
+                  <td>Determine if any custom API/MCP workflow constitutes an AEDT requiring independent bias audits and candidate notice.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Documentation pagination">
+          <a href="docs-schema.html">
+            <small>← Previous</small>
+            <strong>Open Data Schema &amp; Migration</strong>
+          </a>
+          <a class="next" href="get-started.html">
+            <small>Ready to deploy? →</small>
+            <strong>Get Started with PennyATS</strong>
+          </a>
+        </nav>
+      </main>
+
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">On this page</div>
+        <ul>
+          <li><a href="#rls">Postgres Row-Level Security</a></li>
+          <li><a href="#account-security">Sessions &amp; TOTP 2FA</a></li>
+          <li><a href="#release-verification">Verify signed releases</a></li>
+          <li><a href="#compliance">Compliance boundaries</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
