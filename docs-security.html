@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
-    <meta name="description" content="PennyATS PostgreSQL row-level security (pennyats_app NOBYPASSRLS), TOTP 2FA &amp; AES-256-GCM keyring rotation, Sigstore release verification, and compliance boundaries." />
+    <meta name="description" content="PennyATS PostgreSQL row-level security, merged session controls, optional TOTP work in review, release verification, and compliance boundaries." />
     <title>Postgres RLS, Auth &amp; Compliance — PennyATS Docs</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
@@ -109,7 +109,7 @@
           </div>
           <h1>Postgres RLS, Account Security &amp; Compliance</h1>
           <p class="lead">
-            Defense-in-depth row-level policies in PostgreSQL, TOTP two-factor authentication with versioned AES-256-GCM keyrings, keyless Sigstore verification, and honest compliance boundaries.
+            Defense-in-depth row-level policies in PostgreSQL, merged session controls, optional TOTP work in review, keyless Sigstore verification, and compliance boundaries.
           </p>
         </header>
 
@@ -144,11 +144,12 @@ APP_DATABASE_URL=postgres://pennyats_app:&lt;password&gt;@host/db</code></pre>
         <section class="docs-section" id="account-security">
           <div class="docs-section-head">
             <h2>Active sessions &amp; TOTP two-factor authentication</h2>
-            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/account-security.md">docs/account-security.md ↗</a>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/pull/187">Open MFA PR #187 ↗</a>
           </div>
           <p>
             Passwords use Node’s built-in <code>scrypt</code>, session cookies store SHA-256 hashes only, and users can revoke individual or all other active sessions under <strong>Admin / More → Active sessions</strong>.
           </p>
+          <p>Session revocation merged in <a href="https://github.com/PennyATS/PennyATS/pull/184">PR #184</a>. The following TOTP design is implemented only on <a href="https://github.com/PennyATS/PennyATS/pull/187">open PR #187</a>; its browser/database CI is failing and these controls are not yet available on <code>main</code>.</p>
           <ul>
             <li><strong>TOTP 2FA &amp; recovery codes:</strong> Users enroll authenticator apps under <strong>Account security</strong>, confirming a live 6-digit code before activation and receiving <strong>10 single-use SHA-256-hashed recovery codes</strong>.</li>
             <li><strong>Replay &amp; brute-force guards:</strong> Accepted TOTP steps record monotonically (<code>last_used_step</code>); MFA challenges expire after 5 minutes or 5 failed attempts; disabling MFA requires password reauthentication within 10 minutes plus a valid second factor.</li>
@@ -157,7 +158,7 @@ APP_DATABASE_URL=postgres://pennyats_app:&lt;password&gt;@host/db</code></pre>
 
           <div class="code-frame">
             <div class="code-head">
-              <div class="code-title"><span class="code-lang">ini</span> <span>Independent TOTP secret keyring (.env)</span></div>
+            <div class="code-title"><span class="code-lang">ini</span> <span>Proposed independent TOTP keyring (open PR #187)</span></div>
               <button class="copy-btn" type="button" data-copy>Copy</button>
             </div>
             <pre><code>PENNYATS_MFA_KEYS=mfa2026=&lt;32-random-bytes-base64url&gt;

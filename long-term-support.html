@@ -61,6 +61,7 @@
           <p class="lead">
             PennyATS is open-source software without a commercial support SLA today. Your organization or chosen infrastructure partner owns uptime, backups, upgrades, and privacy compliance workflows.
           </p>
+          <p>Supported release versions, security patch policy, upgrade and incident runbooks, and measured performance guidance are tracked in <a href="https://github.com/PennyATS/PennyATS/issues/197">open issue #197</a>. The current pre-1.0 policy asks operators to run the latest version; it does not promise a patch window or recovery target.</p>
           <div class="page-actions">
             <a class="button button-primary" href="docs-deploy.html#backups">Read backup &amp; cron commands →</a>
             <a class="button button-secondary" href="https://github.com/PennyATS/PennyATS/blob/main/CONTRIBUTING.md">Contribution guide ↗</a>
@@ -74,7 +75,7 @@
             <article class="info-card">
               <span class="card-num">01 / RECOVERY SETS</span>
               <h3>Back up Postgres, uploads, and AUTH_SECRET together</h3>
-              <p>Dump <code>pennyats</code> via <code>pg_dump -Fc</code> alongside the <code>/app/apps/web/.data/uploads</code> volume, encrypt off-host, rehearse restores quarterly, and expire old backups per your retention policy.</p>
+              <p>Portable backup-set tooling and a synthetic restore drill have merged in <a href="https://github.com/PennyATS/PennyATS/pull/183">PR #183</a>. Operators still need to schedule captures, store encrypted copies off-host, rehearse their own restores, and set retention. Production recovery objectives remain open in <a href="https://github.com/PennyATS/PennyATS/issues/177">#177</a>.</p>
             </article>
             <article class="info-card">
               <span class="card-num">02 / SCHEDULED JOBS</span>
@@ -89,7 +90,7 @@
             <article class="info-card">
               <span class="card-num">04 / ACCESS HYGIENE</span>
               <h3>Audit keys, sessions, and compliance requests</h3>
-              <p>Review API key <code>last_used</code> timestamps, revoke unused credentials, encourage TOTP 2FA enrollment, and track candidate access/deletion deadlines in <code>/compliance/requests</code>.</p>
+              <p>Review API key <code>last_used</code> timestamps, revoke unused credentials and active sessions, and track candidate access/deletion deadlines in <code>/compliance/requests</code>. Optional TOTP enrollment is still under review in <a href="https://github.com/PennyATS/PennyATS/pull/187">PR #187</a>.</p>
             </article>
           </div>
         </div>

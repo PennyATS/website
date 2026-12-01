@@ -155,7 +155,7 @@
                 <tr>
                   <td><code>AUTH_SECRET</code></td>
                   <td><strong>Required</strong> (32+ chars)</td>
-                  <td>Encrypts stored calendar tokens, webhook signing secrets, scheduling mail credentials, and default TOTP MFA keys. Startup refuses missing, short, or example values. Keep backed up and stable.</td>
+                  <td>Encrypts stored calendar tokens, webhook signing secrets, and scheduling mail credentials. Open PR #187 also proposes a default TOTP key derived from this secret. Startup refuses missing, short, or example values. Keep backed up and stable.</td>
                 </tr>
                 <tr>
                   <td><code>APP_URL</code></td>
@@ -195,7 +195,7 @@
                 <tr>
                   <td><code>PENNYATS_MFA_KEYS</code>, <code>PENNYATS_MFA_ACTIVE_KEY</code></td>
                   <td>Optional</td>
-                  <td>Independent AES-256-GCM keyring for TOTP 2FA secret custody and zero-downtime key rotation. Defaults to a key derived from <code>AUTH_SECRET</code>.</td>
+                  <td>Proposed independent AES-256-GCM keyring for TOTP secrets in <a href="https://github.com/PennyATS/PennyATS/pull/187">open PR #187</a>. Do not configure it for the current release.</td>
                 </tr>
                 <tr>
                   <td><code>AI_PROVIDER</code>, <code>AI_API_KEY</code>, <code>AI_MODEL</code>, <code>AI_BASE_URL</code>, <code>AI_REDACT_PII</code></td>
@@ -263,7 +263,7 @@
         <section class="docs-section" id="backups">
           <h2>Persistent backups &amp; scheduled cron jobs</h2>
           <p>
-            PostgreSQL data lives in <code>pennyats_pgdata</code> and uploaded resumes live in <code>pennyats_uploads</code> (never run <code>docker compose down -v</code> in production). Back up both together as a single point-in-time recovery set alongside your <code>AUTH_SECRET</code>:
+            PostgreSQL data lives in <code>pennyats_pgdata</code> and uploaded resumes live in <code>pennyats_uploads</code> (never run <code>docker compose down -v</code> in production). Pause writes while taking the manual database dump and upload archive below so they form a consistent set. Preserve <code>AUTH_SECRET</code> and other required keys separately. <a href="https://github.com/PennyATS/PennyATS/pull/183">PR #183</a> merged portable backup tooling and a synthetic restore drill; production scheduling, off-host encryption, and measured recovery targets remain open in <a href="https://github.com/PennyATS/PennyATS/issues/177">#177</a>:
           </p>
 
           <div class="code-frame">
@@ -280,6 +280,7 @@
           </div>
 
           <h3>Recommended host cron jobs</h3>
+          <p>Resume format checks have merged, but malware scanning and quarantine are still planned in <a href="https://github.com/PennyATS/PennyATS/issues/180">#180</a>. Do not treat uploaded files as scanned or safe for downstream processing.</p>
           <div class="code-frame">
             <div class="code-head">
               <div class="code-title"><span class="code-lang">cron</span> <span>Webhook retry worker &amp; daily candidate retention purge</span></div>

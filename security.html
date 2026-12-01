@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
-    <meta name="description" content="Review PennyATS security controls, Postgres row-level security, TOTP 2FA, Sigstore release verification, and self-hosted operator responsibilities." />
+    <meta name="description" content="Review PennyATS merged security controls, optional TOTP work in review, Sigstore release verification, and self-hosted operator responsibilities." />
     <title>Security &amp; Trust — PennyATS</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
@@ -105,8 +105,8 @@
                 </tr>
                 <tr>
                   <th scope="row">Sessions &amp; TOTP 2FA</th>
-                  <td><span class="status available">Implemented</span></td>
-                  <td>scrypt passwords, SHA-256 hashed session cookies, active session revocation, TOTP authenticator 2FA sealed with AES-256-GCM + 10 recovery codes.</td>
+                  <td><span class="status planned">Partial / in review</span></td>
+                  <td>scrypt passwords, hashed session tokens, and active session revocation have merged. Optional TOTP and recovery codes are in <a href="https://github.com/PennyATS/PennyATS/pull/187">open PR #187</a>; its browser CI is failing. Required MFA and configurable password/session policies remain planned.</td>
                   <td><a href="docs-security.html#account-security">Account security →</a></td>
                 </tr>
                 <tr>
@@ -130,14 +130,26 @@
                 <tr>
                   <th scope="row">Field-level encryption &amp; SSO</th>
                   <td><span class="status planned">Planned</span></td>
-                  <td>Broader sensitive-field encryption at rest (#118), SAML/OIDC SSO (#104), and org-wide MFA enforcement (#103) remain open.</td>
+                  <td>Voluntary EEO field encryption has merged. Broader candidate-data and file encryption (#118), SAML/OIDC SSO (#104), and org-wide MFA enforcement (#103) remain open.</td>
                   <td><a href="https://github.com/PennyATS/PennyATS/issues/118">Issue #118 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Resume and attachment protection</th>
+                  <td><span class="status planned">Partial / planned</span></td>
+                  <td>Private local storage, authorized downloads, and resume format checks have merged. Malware scanning, quarantine, scanner-outage behavior, and S3-compatible private storage remain open in #180.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/180">Issue #180 ↗</a></td>
                 </tr>
                 <tr>
                   <th scope="row">TLS, network, &amp; off-host backups</th>
                   <td><span class="status operator">Operator</span></td>
-                  <td>Reverse-proxy HTTPS, firewalling port 5432, encrypted off-host Postgres + resume backups, restore drills, and timely upgrades.</td>
+                  <td>Operators configure reverse-proxy HTTPS, private database access, encrypted off-host backups, restore drills, and upgrades. Portable backup tooling and a synthetic restore drill have merged; production scheduling and measured recovery targets remain open in #177.</td>
                   <td><a href="docs-deploy.html#backups">Backup guide →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Independent security assessment</th>
+                  <td><span class="status planned">Planned</span></td>
+                  <td>Automated checks and the published threat model do not replace an independent assessment. Assessment, remediation, and retest evidence are tracked in #196.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/196">Issue #196 ↗</a></td>
                 </tr>
               </tbody>
             </table>
