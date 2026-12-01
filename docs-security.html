@@ -149,7 +149,7 @@ APP_DATABASE_URL=postgres://pennyats_app:&lt;password&gt;@host/db</code></pre>
           <p>
             Passwords use Node’s built-in <code>scrypt</code>, session cookies store SHA-256 hashes only, and users can revoke individual or all other active sessions under <strong>Admin / More → Active sessions</strong>.
           </p>
-          <p>Session revocation merged in <a href="https://github.com/PennyATS/PennyATS/pull/184">PR #184</a>. The following TOTP design is implemented only on <a href="https://github.com/PennyATS/PennyATS/pull/187">open PR #187</a>; its browser/database CI is failing and these controls are not yet available on <code>main</code>.</p>
+          <p>Session revocation merged in <a href="https://github.com/PennyATS/PennyATS/pull/184">PR #184</a>. The following TOTP design is implemented only on <a href="https://github.com/PennyATS/PennyATS/pull/187">open PR #187</a>; browser/database verification is still pending after earlier failures, and these controls are not yet available on <code>main</code>.</p>
           <ul>
             <li><strong>TOTP 2FA &amp; recovery codes:</strong> Users enroll authenticator apps under <strong>Account security</strong>, confirming a live 6-digit code before activation and receiving <strong>10 single-use SHA-256-hashed recovery codes</strong>.</li>
             <li><strong>Replay &amp; brute-force guards:</strong> Accepted TOTP steps record monotonically (<code>last_used_step</code>); MFA challenges expire after 5 minutes or 5 failed attempts; disabling MFA requires password reauthentication within 10 minutes plus a valid second factor.</li>
