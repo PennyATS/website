@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="Compare self-hosted PennyATS against hosted ATS contracts: architectural ownership, cited infrastructure costs, portable data, and honest operator tradeoffs." />
+    <title>Why PennyATS — Ownership, Cost &amp; Tradeoffs</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">MIT · OSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html" aria-current="page">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell">
+          <p class="eyebrow">Why PennyATS</p>
+          <h1>Own the database and workflow behind your hiring.</h1>
+          <p class="lead">
+            PennyATS exists so the monthly ATS bill is no longer a budget gate for early-stage teams — while giving security-conscious teams auditable code, their own Postgres instance, and an open data schema. In exchange, your team owns deployment and operations.
+          </p>
+          <div class="page-actions">
+            <a class="button button-primary" href="get-started.html">Choose a setup path →</a>
+            <a class="button button-secondary" href="docs-schema.html#csv-migration">Read the migration guide</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Architectural Advantages -->
+      <section class="section">
+        <div class="shell">
+          <div class="section-header">
+            <p class="eyebrow">Structural advantages</p>
+            <h2>What changes when the ATS runs on your Postgres.</h2>
+          </div>
+
+          <div class="cards-2">
+            <article class="info-card">
+              <span class="card-num">01 / INFRASTRUCTURE CUSTODY</span>
+              <h3>Candidate data stays in your environment</h3>
+              <p>Deploy PennyATS with your own PostgreSQL 13+ database and persistent upload volume. No third-party ATS vendor holds your applicant database, resumes, or interview feedback unless you configure external services.</p>
+            </article>
+            <article class="info-card">
+              <span class="card-num">02 / ZERO SEAT RATIONING</span>
+              <h3>Invite the whole hiring panel freely</h3>
+              <p>MIT licensing means $0 per-seat software fees. Give every interviewer, hiring manager, coordinator, and executive proper role-scoped access instead of sharing logins or pasting resumes into Slack.</p>
+            </article>
+            <article class="info-card">
+              <span class="card-num">03 / PORTABLE DATA FORMAT</span>
+              <h3>Leave or replicate anytime</h3>
+              <p><code>pnpm data:export</code> writes jobs, candidates, stage history events, interviews, scorecards, and notes into a documented JSON Schema <code>v1.0.0</code> document verified by round-trip CI tests.</p>
+            </article>
+            <article class="info-card">
+              <span class="card-num">04 / AUDITABLE &amp; AGENT-READY</span>
+              <h3>Standard APIs without enterprise tier gates</h3>
+              <p>Scoped REST API keys, OpenAPI 3.1 specs, signed webhooks, and the MCP server are included out of the box — not locked behind custom enterprise contracts.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dated, Cited Cost Comparison -->
+      <section class="section section-subtle" id="cost-comparison" aria-labelledby="cost-title">
+        <div class="shell">
+          <div class="section-header">
+            <p class="eyebrow">Dated cost comparison</p>
+            <h2 id="cost-title">Published ATS pricing vs. self-hosted infrastructure.</h2>
+            <p class="lead">
+              Prices checked <strong>November 27, 2026 (USD)</strong>. Vendor packaging changes over time; always verify current vendor quotes and compare total operating effort — not just raw VM cost.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">Published software price</th>
+                  <th scope="col">What is included / what to verify</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">PennyATS (Self-hosted)</th>
+                  <td><strong>$0 / month software license</strong> (MIT)</td>
+                  <td>You pay your cloud host for compute, Postgres, storage, backups, and optional SMTP/AI usage, and provide your own administration.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ashby</th>
+                  <td>Displays <strong>$400 / month</strong> on <a href="https://www.ashbyhq.com/pricing">ashbyhq.com/pricing</a> for the Foundations selection shown when checked</td>
+                  <td>Includes managed cloud hosting, vendor support, and broader recruiting/analytics modules. Pricing varies by headcount, term, and Plus/Enterprise tiers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Greenhouse</th>
+                  <td>Custom quote (<a href="https://www.greenhouse.com/pricing">greenhouse.com/pricing</a> lists Core, Plus, and Pro without public dollar figures)</td>
+                  <td>Includes managed enterprise hosting, support, and mature ecosystem integrations. Request a written quote for your headcount and plan tier.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top: 40px;">Illustrative small-team DigitalOcean setup ($33.80/month)</h3>
+          <p style="color: var(--text); max-width: 760px;">
+            As a concrete infrastructure budgeting example (checked November 27, 2026), running PennyATS, Postgres, and persistent uploads on one DigitalOcean Basic Droplet with off-host backup storage totals:
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Infrastructure line item</th>
+                  <th scope="col">Monthly example</th>
+                  <th scope="col">Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Basic Droplet (2 vCPU, 4 GiB RAM, 80 GiB SSD)</td>
+                  <td><code>$24.00</code></td>
+                  <td><a href="https://www.digitalocean.com/pricing/droplets">DigitalOcean Droplet pricing ↗</a></td>
+                </tr>
+                <tr>
+                  <td>Weekly host machine snapshot (20% of Droplet)</td>
+                  <td><code>$4.80</code></td>
+                  <td><a href="https://docs.digitalocean.com/products/backups/details/pricing/">DigitalOcean Backups pricing ↗</a></td>
+                </tr>
+                <tr>
+                  <td>DigitalOcean Spaces for encrypted off-host DB &amp; upload dumps</td>
+                  <td><code>$5.00</code></td>
+                  <td><a href="https://docs.digitalocean.com/products/spaces/details/pricing/">DigitalOcean Spaces pricing ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Illustrative monthly infrastructure total</th>
+                  <td><strong><code>$33.80 / month</code></strong></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/blob/main/docs/why-pennyats.md">Full cost &amp; migration source doc ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>Important sizing &amp; operational note</strong>
+            <p>
+              This single-host layout is an illustrative budget baseline, not an availability SLA. If the VM goes down, both the app and database stop until restored. It excludes custom domains, transactional SMTP, paid AI API calls, monitoring, taxes, and the engineering/ops hours required to patch the host, rehearse restores, and manage upgrades.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest Tradeoffs & Fit -->
+      <section class="section section-dark" id="tradeoffs" aria-labelledby="tradeoff-title">
+        <div class="shell split-grid">
+          <div>
+            <p class="eyebrow">Honest tradeoffs</p>
+            <h2 id="tradeoff-title">When to choose PennyATS — and when to buy a hosted suite.</h2>
+            <p class="lead">
+              Self-hosting removes vendor seat pricing, but shifts operational responsibility onto your team. Choose deliberately.
+            </p>
+            <div class="page-actions">
+              <a class="button button-emerald" href="implementation.html">Review rollout checklist →</a>
+              <a class="button button-ghost-dark" href="use-cases.html">Explore team use cases</a>
+            </div>
+          </div>
+
+          <div class="cards-2" style="grid-template-columns: 1fr;">
+            <div class="arch-core" style="padding: 24px;">
+              <div class="arch-core-badge">Strong fit for PennyATS</div>
+              <ul class="check-list" style="margin-top: 8px;">
+                <li style="color: var(--obsidian-text);">Founders and first recruiters outgrowing spreadsheets or Notion</li>
+                <li style="color: var(--obsidian-text);">Teams already comfortable running Docker or Render/Railway Postgres</li>
+                <li style="color: var(--obsidian-text);">Engineering-led orgs automating triage/scheduling via REST &amp; MCP</li>
+              </ul>
+            </div>
+            <div class="arch-core" style="padding: 24px;">
+              <div class="arch-core-badge" style="color: #fcd34d; border-color: rgba(252,211,77,.35); background: rgba(252,211,77,.1);">Consider a hosted ATS if you need</div>
+              <ul class="check-list" style="margin-top: 8px;">
+                <li style="color: var(--obsidian-text);">Zero internal server, backup, or upgrade ownership</li>
+                <li style="color: var(--obsidian-text);">Vendor-held SOC 2 / ISO certifications and contractual uptime SLAs</li>
+                <li style="color: var(--obsidian-text);">Built-in offer e-signatures, agency portals, or multi-board syndication today</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

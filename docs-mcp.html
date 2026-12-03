@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="Connect Claude Desktop, Claude Code, Cursor, or remote HTTP MCP clients to PennyATS with read-only defaults, PII redaction, and confirm:true destructive previews." />
+    <title>MCP Server &amp; Integrations — PennyATS Docs</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">DOCS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <details class="docs-mobile-nav">
+        <summary>Docs navigation · MCP Server &amp; Integrations</summary>
+        <nav class="docs-mobile-links" aria-label="Documentation pages">
+          <a href="docs.html">Quickstart &amp; Overview</a>
+          <a href="docs-deploy.html">Deployment &amp; Env Reference</a>
+          <a href="docs-careers.html">Careers Page &amp; Domains</a>
+          <a href="docs-api.html">REST API &amp; Webhooks</a>
+          <a href="docs-mcp.html" aria-current="page">MCP Server &amp; Integrations</a>
+          <a href="docs-schema.html">Open Data Schema &amp; Migration</a>
+          <a href="docs-security.html">Postgres RLS, Auth &amp; Compliance</a>
+        </nav>
+      </details>
+
+      <aside class="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs.html">Quickstart &amp; Overview</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Deploy &amp; Operate</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-deploy.html">Docker &amp; Hosted Deploy</a></li>
+            <li><a href="docs-careers.html">Careers Page &amp; Domains</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Developer Platform</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-api.html">REST API &amp; Webhooks</a></li>
+            <li><a href="docs-mcp.html" aria-current="page">MCP Server &amp; Agents</a></li>
+            <li><a href="docs-schema.html">Open Schema &amp; Migration</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Security &amp; Governance</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-security.html">RLS, 2FA &amp; Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main id="main" class="docs-article">
+        <header class="docs-header">
+          <div class="docs-meta-bar">
+            <div class="docs-breadcrumb">Docs / Developer Platform / <span>MCP Server &amp; Integrations</span></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/mcp.md">docs/mcp.md ↗</a>
+              <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/integrations.md">docs/integrations.md ↗</a>
+            </div>
+          </div>
+          <h1>MCP Server &amp; Reference Integrations</h1>
+          <p class="lead">
+            <code>packages/mcp</code> is a Model Context Protocol server that lets Claude, Cursor, and remote HTTP assistants operate PennyATS strictly through <code>/api/v1</code> — never touching Postgres directly.
+          </p>
+        </header>
+
+        <section class="docs-section" id="safety">
+          <h2>Safe-by-default agent architecture</h2>
+          <ul>
+            <li><strong>Read-only unless explicitly opted in:</strong> Without <code>--read-write</code> (or <code>PENNYATS_MCP_READ_WRITE=true</code>), write and destructive tools are omitted from the MCP tool list completely.</li>
+            <li><strong>Destructive preview &amp; confirmation:</strong> <code>reject_application</code>, <code>send_email</code>, and <code>delete_candidate</code> return a preview and mutate nothing unless invoked with <code>confirm: true</code>.</li>
+            <li><strong>Pattern-based PII redaction:</strong> Emails, phone numbers, and URLs in tool outputs are replaced with placeholders such as <code>[EMAIL_1]</code> before entering model context (disable with <code>--no-redact</code>; note pattern redaction does not catch human names).</li>
+            <li><strong>Prompt-injection framing &amp; audit attribution:</strong> Candidate resumes, notes, and scorecards are framed as untrusted data, and every request sends <code>X-PennyATS-Agent: pennyats-mcp/&lt;version&gt; (&lt;client&gt;)</code> so writes log as agent activity.</li>
+          </ul>
+        </section>
+
+        <section class="docs-section" id="tools">
+          <h2>MCP tools catalog (14 tools)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tool name</th>
+                  <th scope="col">Kind</th>
+                  <th scope="col">Required API scope</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>whoami</code></td><td><span class="status available">read</span></td><td><em>none</em></td><td>Returns the teammate and scopes behind the active API key.</td></tr>
+                <tr><td><code>search_candidates</code></td><td><span class="status available">read</span></td><td><code>candidates:read</code></td><td>Boolean query plus job, stage, status, tag, and date filters.</td></tr>
+                <tr><td><code>get_candidate</code></td><td><span class="status available">read</span></td><td><code>candidates:read</code> (+ <code>notes:read</code>)</td><td>Candidate profile, visible applications, tags, and recent notes.</td></tr>
+                <tr><td><code>list_jobs</code></td><td><span class="status available">read</span></td><td><code>jobs:read</code></td><td>Visible jobs along with their ordered pipeline stages.</td></tr>
+                <tr><td><code>list_applications</code></td><td><span class="status available">read</span></td><td><code>applications:read</code></td><td>Applications filtered by job, stage, status, or candidate.</td></tr>
+                <tr><td><code>get_scorecards</code></td><td><span class="status available">read</span></td><td><code>scorecards:read</code></td><td>Application scorecards with the blind-review rule enforced.</td></tr>
+                <tr><td><code>run_report</code></td><td><span class="status available">read</span></td><td><code>reports:read</code></td><td>Funnel, jobs, trend, stages, sources, reasons, interviewers, apply.</td></tr>
+                <tr><td><code>list_email_templates</code></td><td><span class="status available">read</span></td><td><code>templates:read</code></td><td>Available candidate email templates.</td></tr>
+                <tr><td><code>draft_email</code></td><td><span class="status available">read</span></td><td><code>templates:read</code></td><td>Renders a template for an application without sending anything.</td></tr>
+                <tr><td><code>move_candidate_stage</code></td><td><span class="status operator">write</span></td><td><code>applications:write</code></td><td>Advances candidate by stage ID or name (triggers interviews &amp; webhooks).</td></tr>
+                <tr><td><code>add_note</code></td><td><span class="status operator">write</span></td><td><code>notes:write</code></td><td>Records a candidate note authored by the key’s user.</td></tr>
+                <tr><td><code>reject_application</code></td><td><span class="status planned">destructive</span></td><td><code>applications:write</code></td><td>Previews or rejects with a standard reason (requires <code>confirm: true</code>).</td></tr>
+                <tr><td><code>send_email</code></td><td><span class="status planned">destructive</span></td><td><code>emails:send</code></td><td>Previews or sends a template email via configured SMTP (<code>confirm: true</code>).</td></tr>
+                <tr><td><code>delete_candidate</code></td><td><span class="status planned">destructive</span></td><td><code>candidates:delete</code></td><td>Permanently deletes a candidate record — Admin keys only (<code>confirm: true</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="client-setup">
+          <h2>Client configuration (Claude, Cursor &amp; HTTP)</h2>
+          <p>
+            Requires Node 22+, a local clone of PennyATS with <code>pnpm install</code> completed, and a scoped key from <strong>Admin → API and webhooks</strong>.
+          </p>
+
+          <h3>Claude Desktop &amp; Cursor (<code>claude_desktop_config.json</code> / <code>.cursor/mcp.json</code>)</h3>
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">json</span> <span>Read-only stdio configuration (append "--read-write" to args for writes)</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>{
+  <span class="tok-prop">"mcpServers"</span>: {
+    <span class="tok-prop">"pennyats"</span>: {
+      <span class="tok-prop">"command"</span>: <span class="tok-str">"npx"</span>,
+      <span class="tok-prop">"args"</span>: [<span class="tok-str">"-y"</span>, <span class="tok-str">"tsx"</span>, <span class="tok-str">"/path/to/PennyATS/packages/mcp/src/cli.ts"</span>],
+      <span class="tok-prop">"env"</span>: {
+        <span class="tok-prop">"PENNYATS_URL"</span>: <span class="tok-str">"https://ats.example.com"</span>,
+        <span class="tok-prop">"PENNYATS_API_KEY"</span>: <span class="tok-str">"pats_..."</span>
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Claude Code CLI</h3>
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Register PennyATS MCP server in Claude Code</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">claude</span> mcp add pennyats \
+  <span class="tok-flag">--env</span> PENNYATS_URL=https://ats.example.com \
+  <span class="tok-flag">--env</span> PENNYATS_API_KEY=pats_... \
+  <span class="tok-flag">--</span> npx <span class="tok-flag">-y</span> tsx /path/to/PennyATS/packages/mcp/src/cli.ts</code></pre>
+          </div>
+
+          <h3>Remote streamable HTTP mode (<code>POST /mcp</code>)</h3>
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Stateless multi-user HTTP MCP server</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code>PENNYATS_URL=https://ats.example.com \
+  <span class="tok-kw">npx</span> <span class="tok-flag">-y</span> tsx /path/to/PennyATS/packages/mcp/src/cli.ts <span class="tok-flag">--http --port</span> <span class="tok-num">3333</span></code></pre>
+          </div>
+          <p>
+            HTTP mode holds no server-side API key: every caller sends its own <code>Authorization: Bearer pats_...</code> header (OAuth for clients that cannot send custom headers is tracked in <a href="https://github.com/PennyATS/PennyATS/issues/116">#116</a>).
+          </p>
+        </section>
+
+        <section class="docs-section" id="integrations">
+          <div class="docs-section-head">
+            <h2>Working reference integrations (<code>examples/</code>)</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/tree/main/examples">examples/ on GitHub ↗</a>
+          </div>
+          <p>
+            Three CI-tested TypeScript integrations in <code>examples/</code> demonstrate real-world automation over public surfaces only:
+          </p>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Run sourcing, interview scheduler, and MCP triage examples</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">export</span> PENNYATS_URL=http://localhost:3000
+<span class="tok-kw">export</span> PENNYATS_API_KEY=pats_...
+
+<span class="tok-cm"># 1. Sourcing CSV importer (deduplicates on 409 and merges tags)</span>
+<span class="tok-kw">pnpm</span> <span class="tok-flag">--filter</span> @pennyats/examples sourcing <span class="tok-flag">--job</span> &lt;job_id&gt; <span class="tok-flag">--file</span> sourcing/prospects.csv
+
+<span class="tok-cm"># 2. Webhook-driven or cron-sweep interview scheduler</span>
+WEBHOOK_SECRET=whsec_... <span class="tok-kw">pnpm</span> <span class="tok-flag">--filter</span> @pennyats/examples scheduler <span class="tok-flag">--port</span> <span class="tok-num">4010</span>
+<span class="tok-kw">pnpm</span> <span class="tok-flag">--filter</span> @pennyats/examples scheduler <span class="tok-flag">--sweep --job</span> &lt;job_id&gt;
+
+<span class="tok-cm"># 3. MCP applicant triage (read-only preview vs --apply notes &amp; stage advance)</span>
+<span class="tok-kw">pnpm</span> <span class="tok-flag">--filter</span> @pennyats/examples triage <span class="tok-flag">--job</span> &lt;job_id&gt;</code></pre>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Documentation pagination">
+          <a href="docs-api.html">
+            <small>← Previous</small>
+            <strong>REST API &amp; Signed Webhooks</strong>
+          </a>
+          <a class="next" href="docs-schema.html">
+            <small>Next guide →</small>
+            <strong>Open Data Schema &amp; Migration</strong>
+          </a>
+        </nav>
+      </main>
+
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">On this page</div>
+        <ul>
+          <li><a href="#safety">Safe-by-default guardrails</a></li>
+          <li><a href="#tools">14 MCP tools catalog</a></li>
+          <li><a href="#client-setup">Claude, Cursor &amp; HTTP</a></li>
+          <li><a href="#integrations">Reference integrations</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

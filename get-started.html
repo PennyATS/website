@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="Deploy PennyATS on Render or Railway, with Docker Compose on your own server, or locally from source with synthetic demo data." />
+    <title>Get Started — Deploy PennyATS</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">MIT · OSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html" aria-current="page">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="shell">
+          <p class="eyebrow">Get Started</p>
+          <h1>Pick the deployment path that fits your team.</h1>
+          <p class="lead">
+            PennyATS software is free under the MIT License. A production workspace needs a web process, PostgreSQL 13+, persistent storage for resumes, HTTPS, and an owner for updates and backups.
+          </p>
+        </div>
+      </section>
+
+      <!-- Path 1: Docker Compose -->
+      <section class="section" id="docker">
+        <div class="shell split-grid">
+          <div>
+            <p class="eyebrow">Path 01 · Recommended for servers</p>
+            <h2>Deploy with Docker Compose.</h2>
+            <p style="color: var(--text);">
+              Starts PostgreSQL, runs migrations, configures the restricted <code>pennyats_app</code> RLS database role, mounts persistent volumes for data and resumes, and binds the app to <code>127.0.0.1:3000</code> ready for Caddy or Nginx TLS termination.
+            </p>
+            <div class="callout callout-security">
+              <strong>Never seed demo data on a real instance</strong>
+              <p>Open <code>/setup</code> on your first visit to create your real admin account. Running <code>pnpm db:seed</code> creates published demo logins and refuses to run once <code>/setup</code> completes.</p>
+            </div>
+            <p style="margin-top: 20px;">
+              <a class="button button-primary" href="docs-deploy.html">Full Docker &amp; env reference →</a>
+            </p>
+          </div>
+
+          <div class="code-frame" style="margin: 0;">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Production Compose setup</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">git</span> clone https://github.com/PennyATS/PennyATS.git
+<span class="tok-kw">cd</span> PennyATS
+<span class="tok-kw">cp</span> .env.example .env
+
+<span class="tok-cm"># Generate a 32+ byte secret and set AUTH_SECRET + APP_URL in .env</span>
+<span class="tok-kw">openssl</span> rand <span class="tok-flag">-base64</span> <span class="tok-num">32</span>
+
+<span class="tok-kw">docker</span> compose <span class="tok-flag">-f</span> docker/docker-compose.yml up <span class="tok-flag">--build -d</span>
+<span class="tok-kw">docker</span> compose <span class="tok-flag">-f</span> docker/docker-compose.yml ps</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Path 2: No-Terminal Hosted Blueprint -->
+      <section class="section section-subtle" id="hosted">
+        <div class="shell split-grid">
+          <div>
+            <p class="eyebrow">Path 02 · No-terminal cloud hosts</p>
+            <h2>Deploy on Render or Railway.</h2>
+            <p style="color: var(--text);">
+              Designed for founders and recruiters without a terminal. The repository includes <code>render.yaml</code> and <code>railway.json</code> to create a private web service, managed Postgres database, persistent <code>/data/uploads</code> disk, and generated <code>AUTH_SECRET</code> in your own account.
+            </p>
+            <div class="callout callout-warn">
+              <strong>Early-preview status (#131)</strong>
+              <p>The platform container image, migrations, secret validation, and volume persistence are smoke-tested in CI. A clean-account run on each host, screenshots, and the published Railway template button are still pending.</p>
+            </div>
+            <div class="page-actions">
+              <a class="button button-primary" href="docs-deploy.html#one-click">Step-by-step Render &amp; Railway guide →</a>
+              <a class="button button-secondary" href="https://github.com/PennyATS/PennyATS/blob/main/docs/deploy-one-click.md">View source on GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="ui-window" aria-label="Render blueprint resources">
+            <div class="ui-window-bar">
+              <span>render.yaml · provisioned resources</span>
+              <span>Your hosting account</span>
+            </div>
+            <div class="ui-window-body">
+              <div class="ui-row">
+                <span><strong>pennyats</strong> · Web service (Starter)</span>
+                <span class="ui-pill green">Auto-migrates on boot</span>
+              </div>
+              <div class="ui-row">
+                <span><strong>pennyats-db</strong> · PostgreSQL</span>
+                <span class="ui-pill slate">Paid tier (free expires)</span>
+              </div>
+              <div class="ui-row">
+                <span><strong>/data/uploads</strong> · 1 GB persistent disk</span>
+                <span class="ui-pill green">Resume storage</span>
+              </div>
+              <div class="ui-row">
+                <span><strong>AUTH_SECRET</strong> · Generated 48-byte secret</span>
+                <span class="ui-pill slate">Keep stable across deploys</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Path 3: Local Evaluation & Synthetic Demo -->
+      <section class="section" id="local">
+        <div class="shell split-grid">
+          <div>
+            <p class="eyebrow">Path 03 · Local evaluation &amp; builders</p>
+            <h2>Try locally with 1,400 synthetic candidates.</h2>
+            <p style="color: var(--text);">
+              The public demo is not hosted yet, so the fastest way to explore a populated workspace — or build against the REST API and MCP server — is running the local Node 22 + pnpm workspace with the reproducible synthetic funnel.
+            </p>
+            <ul class="check-list">
+              <li>Seeds 9 open &amp; closed jobs, ~1,400 fictional candidates, interviews, and scorecards</li>
+              <li>Creates one demo login per role preset (<code>admin@example.com</code> / <code>pennyats-demo</code>)</li>
+              <li>Includes guarded <code>docker-compose.demo.yml</code> if you want an auto-resetting sandbox</li>
+            </ul>
+            <div class="page-actions">
+              <a class="button button-secondary" href="docs.html#local-dev">Local dev &amp; demo docs →</a>
+              <a class="button button-secondary" href="docs-api.html">REST API docs →</a>
+            </div>
+          </div>
+
+          <div class="code-frame" style="margin: 0;">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Local workspace with synthetic funnel</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">cp</span> .env.example .env
+<span class="tok-kw">docker</span> compose <span class="tok-flag">-f</span> docker/docker-compose.yml up <span class="tok-flag">-d</span> db
+
+<span class="tok-kw">pnpm</span> install
+<span class="tok-kw">pnpm</span> db:migrate
+<span class="tok-kw">pnpm</span> db:seed     <span class="tok-cm"># loads fictional funnel (dev only!)</span>
+<span class="tok-kw">pnpm</span> dev         <span class="tok-cm"># http://localhost:3000</span></code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="PennyATS technical documentation: quickstart, first-hour hiring setup, local development commands, demo mode guards, deployment, REST API, MCP, and RLS." />
+    <title>Documentation — Quickstart &amp; Overview · PennyATS</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">DOCS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-shell">
+      <!-- Mobile Docs Switcher -->
+      <details class="docs-mobile-nav">
+        <summary>Docs navigation · Quickstart &amp; Overview</summary>
+        <nav class="docs-mobile-links" aria-label="Documentation pages">
+          <a href="docs.html" aria-current="page">Quickstart &amp; Overview</a>
+          <a href="docs-deploy.html">Deployment &amp; Env Reference</a>
+          <a href="docs-careers.html">Careers Page &amp; Domains</a>
+          <a href="docs-api.html">REST API &amp; Webhooks</a>
+          <a href="docs-mcp.html">MCP Server &amp; Integrations</a>
+          <a href="docs-schema.html">Open Data Schema &amp; Migration</a>
+          <a href="docs-security.html">Postgres RLS, Auth &amp; Compliance</a>
+        </nav>
+      </details>
+
+      <!-- Sticky Left Sidebar -->
+      <aside class="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs.html" aria-current="page">Quickstart &amp; Overview</a></li>
+            <li><a href="docs.html#local-dev">Local Workspace &amp; CLI</a></li>
+            <li><a href="docs.html#first-hour">First-Hour Hiring Setup</a></li>
+            <li><a href="docs.html#demo-mode">Demo Mode &amp; Guards</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Deploy &amp; Operate</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-deploy.html">Docker &amp; Hosted Deploy</a></li>
+            <li><a href="docs-careers.html">Careers Page &amp; Domains</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Developer Platform</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-api.html">REST API &amp; Webhooks</a></li>
+            <li><a href="docs-mcp.html">MCP Server &amp; Agents</a></li>
+            <li><a href="docs-schema.html">Open Schema &amp; Migration</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Security &amp; Governance</div>
+          <ul class="docs-nav-list">
+            <li><a href="docs-security.html">RLS, 2FA &amp; Compliance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Technical Prose -->
+      <main id="main" class="docs-article">
+        <header class="docs-header">
+          <div class="docs-meta-bar">
+            <div class="docs-breadcrumb">Docs / <span>Quickstart &amp; Overview</span></div>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/tree/main/docs">View docs/ on GitHub ↗</a>
+          </div>
+          <h1>PennyATS Documentation</h1>
+          <p class="lead">
+            Deploy, operate, and extend a self-hosted applicant tracking system on your own PostgreSQL database. Every guide below renders the maintained commands, schemas, and tables inline with direct links to the canonical source files on GitHub.
+          </p>
+        </header>
+
+        <section class="docs-section" id="browse">
+          <h2>Documentation directory</h2>
+          <div class="docs-cards">
+            <a class="docs-card" href="docs-deploy.html">
+              <span class="card-kicker">Deploy &amp; Operate</span>
+              <strong>Deployment &amp; Environment Reference</strong>
+              <span>Docker Compose, <code>.env</code> variables table, Render &amp; Railway setup, off-host backups, and cron schedules.</span>
+            </a>
+            <a class="docs-card" href="docs-careers.html">
+              <span class="card-kicker">Candidate Experience</span>
+              <strong>Careers Page &amp; Custom Domains</strong>
+              <span>Caddy &amp; Nginx configs for <code>careers.acme.com</code> or <code>acme.com/careers</code>, JSON-LD, and WCAG AA checks.</span>
+            </a>
+            <a class="docs-card" href="docs-api.html">
+              <span class="card-kicker">Developer Platform</span>
+              <strong>REST API &amp; Signed Webhooks</strong>
+              <span>Scoped <code>pats_…</code> keys, 18 scopes, <code>/api/v1</code> endpoint reference, error codes, and HMAC verification.</span>
+            </a>
+            <a class="docs-card" href="docs-mcp.html">
+              <span class="card-kicker">AI Agents</span>
+              <strong>MCP Server &amp; Integrations</strong>
+              <span>14 MCP tools, read-only &amp; <code>confirm: true</code> guardrails, Claude/Cursor configs, and TypeScript examples.</span>
+            </a>
+            <a class="docs-card" href="docs-schema.html">
+              <span class="card-kicker">Portability</span>
+              <strong>Open Data Schema &amp; Migration</strong>
+              <span>JSON Schema <code>v1.0.0</code> workspace export/import, SemVer rules, and Greenhouse/spreadsheet CSV imports.</span>
+            </a>
+            <a class="docs-card" href="docs-security.html">
+              <span class="card-kicker">Defense in Depth</span>
+              <strong>Postgres RLS, Auth &amp; Compliance</strong>
+              <span><code>pennyats_app</code> row-level policies, TOTP 2FA keyring, Sigstore verification, and GDPR/EEO boundaries.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="docs-section" id="local-dev">
+          <div class="docs-section-head">
+            <h2>Local workspace &amp; CLI quickstart</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS#quick-start">README.md ↗</a>
+          </div>
+          <p>
+            PennyATS is a pnpm monorepo running <strong>Next.js 15 (App Router)</strong>, <strong>React 19</strong>, <strong>TypeScript</strong>, and <strong>Drizzle ORM</strong> on <strong>Node 22+</strong> and <strong>PostgreSQL 13+</strong> (developed against Postgres 18).
+          </p>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Start local Postgres, migrate, seed synthetic data, and run web app</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">git</span> clone https://github.com/PennyATS/PennyATS.git
+<span class="tok-kw">cd</span> PennyATS
+<span class="tok-kw">cp</span> .env.example .env
+
+<span class="tok-cm"># Start local PostgreSQL container on 127.0.0.1:5432</span>
+<span class="tok-kw">docker</span> compose <span class="tok-flag">-f</span> docker/docker-compose.yml up <span class="tok-flag">-d</span> db
+
+<span class="tok-cm"># Install packages, apply migrations, and load synthetic demo funnel</span>
+<span class="tok-kw">pnpm</span> install
+<span class="tok-kw">pnpm</span> db:migrate
+<span class="tok-kw">pnpm</span> db:seed
+<span class="tok-kw">pnpm</span> dev</code></pre>
+          </div>
+
+          <div class="callout callout-note">
+            <strong>Synthetic seed credentials (local evaluation only)</strong>
+            <p>
+              <code>pnpm db:seed</code> creates <code>admin@example.com</code> (password <code>pennyats-demo</code>) plus one user per role preset (<code>head.of.talent@</code>, <code>ta.manager@</code>, <code>recruiter@</code>, <code>coordinator@</code>, <code>hiring.manager@</code>, <code>executive@example.com</code>, and six <code>*.interviewer@example.com</code> accounts) across 9 jobs and ~1,400 fictional candidates. On an unseeded empty database, visit <code>http://localhost:3000/setup</code> to create the first admin.
+            </p>
+          </div>
+
+          <h3>Workspace scripts reference</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>pnpm dev</code></td>
+                  <td>Start the Next.js web application and API routes in development mode.</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm build</code> / <code>pnpm typecheck</code></td>
+                  <td>Run full TypeScript checks across all workspace packages and create a production build.</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm db:migrate</code> / <code>pnpm db:app-role</code></td>
+                  <td>Apply SQL migrations via owner connection and provision the restricted <code>pennyats_app</code> RLS role.</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm privacy:purge</code></td>
+                  <td>Delete rejected/withdrawn candidates past the configured retention period (schedule daily via cron).</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm webhooks:deliver</code></td>
+                  <td>Claim and send due webhook deliveries and exponential retries (schedule every 5 minutes via cron).</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm data:export --out f.json</code></td>
+                  <td>Export workspace jobs, candidates, applications, interviews, scorecards, and notes in Schema <code>v1.0.0</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm data:import f.json</code></td>
+                  <td>Idempotently import an open-schema JSON export inside a single database transaction.</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm api:spec</code> / <code>pnpm schema:generate</code></td>
+                  <td>Regenerate <code>docs/api/openapi.json</code> and <code>docs/schema/v1/</code> from Zod definitions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="first-hour">
+          <div class="docs-section-head">
+            <h2>Your first hour hiring with PennyATS</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/getting-started-hiring.md">docs/getting-started-hiring.md ↗</a>
+          </div>
+          <p>
+            Moving off a spreadsheet or setting up your first recruiting workspace follows a straightforward sequence tracked inside the app at <strong>Admin → Setup checklist</strong>:
+          </p>
+
+          <ol class="steps-list">
+            <li>
+              <strong>Create your admin account at <code>/setup</code>.</strong>
+              On a fresh production deployment (never run <code>pnpm db:seed</code> on production), the first visit prompts you to create the initial administrator and launches a short, replayable product tour.
+            </li>
+            <li>
+              <strong>Configure company branding &amp; privacy notice.</strong>
+              Set your company name, logo, and WCAG AA-validated accent color under <strong>Admin → Careers branding</strong>, and configure your candidate privacy notice and optional retention window under <strong>Admin → Privacy</strong>.
+            </li>
+            <li>
+              <strong>Open your first job &amp; customize pipeline stages.</strong>
+              Add the job title, description, stages, and stage-specific interview templates. Non-confidential open jobs publish immediately at <code>/careers</code>.
+            </li>
+            <li>
+              <strong>Invite teammates with scoped roles.</strong>
+              Assign <code>Recruiter</code>, <code>Hiring Manager</code>, <code>Interviewer</code>, or <code>Coordinator</code> roles. Interviewers only see jobs they are explicitly assigned to, and cannot read peer scorecards until submitting their own.
+            </li>
+            <li>
+              <strong>Import current candidates (optional).</strong>
+              Use <strong>Candidates → Import CSV</strong> (UTF-8 CSV, up to 500 rows / 2 MB per file) to bring in active spreadsheet or ATS rows matched by email.
+            </li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="demo-mode">
+          <div class="docs-section-head">
+            <h2>Running a guarded demo environment</h2>
+            <a class="gh-source-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/demo.md">docs/demo.md ↗</a>
+          </div>
+          <p>
+            If you want to host a throwaway evaluation sandbox for teammates, <code>DEMO_MODE=true</code> locks down outbound channels and resets the synthetic funnel on a timer (default every 6 hours).
+          </p>
+
+          <div class="code-frame">
+            <div class="code-head">
+              <div class="code-title"><span class="code-lang">bash</span> <span>Run isolated auto-resetting demo stack</span></div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <pre><code><span class="tok-kw">docker</span> compose <span class="tok-flag">-f</span> docker/docker-compose.yml <span class="tok-flag">-f</span> docker/docker-compose.demo.yml up <span class="tok-flag">-d --build</span></code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Surface</th>
+                  <th scope="col">Standard production behavior</th>
+                  <th scope="col"><code>DEMO_MODE=true</code> behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Outbound email, AI, Calendar, Webhooks</td>
+                  <td>Enabled when configured by admin</td>
+                  <td><strong>Disabled completely</strong> (zero outbound requests)</td>
+                </tr>
+                <tr>
+                  <td>Resume upload limit</td>
+                  <td>5 MB per file</td>
+                  <td>512 KB per file</td>
+                </tr>
+                <tr>
+                  <td>Rate limits</td>
+                  <td>5 applies/IP/hr · 300 API req/key/min</td>
+                  <td>3 applies/IP/hr · 30 API req/key/min</td>
+                </tr>
+                <tr>
+                  <td>Account, role, &amp; MFA mutations</td>
+                  <td>Allowed per permissions</td>
+                  <td>Blocked so visitors cannot lock others out</td>
+                </tr>
+                <tr>
+                  <td><code>pnpm demo:reset</code> safety guard</td>
+                  <td>Refuses to run</td>
+                  <td>Requires <code>DEMO_MODE=true</code>, matching <code>DEMO_RESET_CONFIRM</code> DB name, and <code>demo_instance</code> marker</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Documentation pagination">
+          <a class="next" href="docs-deploy.html">
+            <small>Next guide →</small>
+            <strong>Deployment &amp; Environment Reference</strong>
+          </a>
+        </nav>
+      </main>
+
+      <!-- Right TOC Rail -->
+      <aside class="docs-toc" aria-label="On this page">
+        <div class="docs-toc-title">On this page</div>
+        <ul>
+          <li><a href="#browse">Documentation directory</a></li>
+          <li><a href="#local-dev">Local workspace &amp; CLI</a></li>
+          <li><a href="#first-hour">First-hour hiring setup</a></li>
+          <li><a href="#demo-mode">Guarded demo mode</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

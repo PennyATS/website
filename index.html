@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1714" />
+    <meta name="description" content="PennyATS is an open-source, self-hosted applicant tracking system that runs on your own Postgres database with blind scorecards, RBAC, REST API, and an MCP server." />
+    <meta property="og:title" content="PennyATS — Open-source recruiting infrastructure on your Postgres" />
+    <meta property="og:description" content="Run jobs, pipelines, blind scorecards, careers pages, and agent-ready workflows on your own Postgres database with $0 per-seat software licensing." />
+    <meta property="og:type" content="website" />
+    <title>PennyATS — Open-source ATS on your own Postgres</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="public/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="index.html" aria-label="PennyATS home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>PennyATS</span>
+          <span class="brand-tag">MIT · OSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="features.html">Features</a>
+          <a href="why.html">Why PennyATS</a>
+          <a href="security.html">Security</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="gh-pill" href="https://github.com/PennyATS/PennyATS">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="button button-primary nav-cta" href="get-started.html">Deploy free →</a>
+          <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav class="mobile-menu-links" aria-label="Mobile navigation">
+              <a href="index.html">Home</a>
+              <a href="features.html">Features</a>
+              <a href="use-cases.html">Use cases</a>
+              <a href="why.html">Why PennyATS</a>
+              <a href="security.html">Security</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="docs.html">Documentation</a>
+              <a href="get-started.html">Get started</a>
+              <a href="implementation.html">Implementation</a>
+              <a href="long-term-support.html">Long-term support</a>
+              <a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Atmospheric Hero + Command Bar + Interactive Browser Showcase -->
+      <section class="hero-canvas" id="top" aria-labelledby="hero-title">
+        <div class="shell">
+          <div class="hero-center">
+            <div class="hero-pill">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Open-source ATS</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Self-hosted Postgres</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>REST API + MCP</span>
+            </div>
+            <h1 id="hero-title">The hiring platform <span class="accent">you run on your own Postgres.</span></h1>
+            <p class="lead">
+              Jobs, drag-and-drop pipelines, blind interview scorecards, public careers pages, and agent-ready APIs — with zero per-seat software fees and optional BYOK AI that stays off until you turn it on.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="get-started.html">Deploy your instance →</a>
+              <a class="button button-secondary" href="docs.html">Read the docs</a>
+              <a class="button button-secondary" href="features.html">Explore features</a>
+            </div>
+
+            <div class="cmd-bar" aria-label="Quick Docker Compose start command">
+              <div class="cmd-bar-left">
+                <span class="cmd-prompt" aria-hidden="true">$</span>
+                <code class="cmd-text">docker compose -f docker/docker-compose.yml up --build -d</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+            </div>
+            <p class="cmd-caption">
+              No terminal? Follow the <a href="docs-deploy.html#one-click">Render &amp; Railway hosted guide</a> or inspect the <a href="docs.html#demo-mode">local synthetic demo setup</a>.
+            </p>
+          </div>
+
+          <div class="showcase-wrap" id="product" data-tabs>
+            <div class="showcase-tabs" role="tablist" aria-label="PennyATS product views">
+              <button class="showcase-tab is-active" role="tab" id="tab-pipeline" aria-selected="true" aria-controls="panel-pipeline" data-browser-url="https://ats.acme.com/jobs/senior-backend-engineer">
+                <span class="tab-num">01</span> Pipeline board
+              </button>
+              <button class="showcase-tab" role="tab" id="tab-scorecard" aria-selected="false" aria-controls="panel-scorecard" data-browser-url="https://ats.acme.com/interviews/scorecard">
+                <span class="tab-num">02</span> Blind scorecards
+              </button>
+              <button class="showcase-tab" role="tab" id="tab-candidate" aria-selected="false" aria-controls="panel-candidate" data-browser-url="https://ats.acme.com/candidates/profile">
+                <span class="tab-num">03</span> Candidate record
+              </button>
+              <button class="showcase-tab" role="tab" id="tab-reports" aria-selected="false" aria-controls="panel-reports" data-browser-url="https://ats.acme.com/reports/funnel">
+                <span class="tab-num">04</span> Funnel &amp; analytics
+              </button>
+            </div>
+
+            <div class="browser-window">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-url" data-url-display>https://ats.acme.com/jobs/senior-backend-engineer</div>
+                <div class="browser-badge">Real UI · Synthetic seed data</div>
+              </div>
+
+              <div class="showcase-panel is-active" role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline">
+                <figure>
+                  <img src="public/product/pipeline-board.png" width="1440" height="900" alt="PennyATS job pipeline showing candidates grouped across configurable hiring stages" />
+                  <figcaption class="showcase-meta">
+                    <p><strong>Per-job kanban pipeline:</strong> Move applicants across custom stages with automatic stage-entry interviews, email triggers, and signed webhooks.</p>
+                    <div class="chip-row">
+                      <span class="chip">Stage health checks</span>
+                      <span class="chip">Confidential jobs</span>
+                      <span class="chip">Keyboard &amp; drag support</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="showcase-panel" role="tabpanel" id="panel-scorecard" aria-labelledby="tab-scorecard" hidden>
+                <figure>
+                  <img src="public/product/scorecard.png" width="1440" height="900" alt="PennyATS structured interview scorecard with attribute ratings and overall recommendation" />
+                  <figcaption class="showcase-meta">
+                    <p><strong>Blind-by-default scorecards:</strong> Interviewers rate structured attributes and submit a clear recommendation before seeing anyone else’s feedback.</p>
+                    <div class="chip-row">
+                      <span class="chip">Enforced in UI, API &amp; RLS</span>
+                      <span class="chip">Stage interview templates</span>
+                      <span class="chip">Optional AI summary</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="showcase-panel" role="tabpanel" id="panel-candidate" aria-labelledby="tab-candidate" hidden>
+                <figure>
+                  <img src="public/product/candidate-profile.png" width="1440" height="900" alt="PennyATS candidate profile displaying application status, notes, tags, and timeline events" />
+                  <figcaption class="showcase-meta">
+                    <p><strong>Unified candidate record:</strong> Deduplicated by email across roles, with resume downloads, phone-screen notes, tags, and a full audit timeline.</p>
+                    <div class="chip-row">
+                      <span class="chip">Boolean candidate search</span>
+                      <span class="chip">GDPR/CCPA export &amp; purge</span>
+                      <span class="chip">Job-scoped visibility</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="showcase-panel" role="tabpanel" id="panel-reports" aria-labelledby="tab-reports" hidden>
+                <figure>
+                  <img src="public/product/reports.png" width="1440" height="900" alt="PennyATS recruiting reports showing conversion funnels, stage velocity, and source breakdowns" />
+                  <figcaption class="showcase-meta">
+                    <p><strong>Built-in recruiting reports:</strong> Inspect conversion funnels, time in stage, time to hire, source attribution, rejection reasons, and apply completion.</p>
+                    <div class="chip-row">
+                      <span class="chip">Formula-safe CSV export</span>
+                      <span class="chip">Chart + table views</span>
+                      <span class="chip">Executive aggregates</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Fact Strip -->
+      <section aria-label="Platform highlights">
+        <div class="fact-strip">
+          <div class="fact-cell">
+            <div class="fact-kicker">Software license</div>
+            <strong>$0 / seat</strong>
+            <span>MIT-licensed source. Invite every interviewer, hiring manager, and executive without seat tiers.</span>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-kicker">Defense in depth</div>
+            <strong>8 role presets + RLS</strong>
+            <span>Application RBAC backed by transaction-local PostgreSQL row-level security policies.</span>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-kicker">Agent &amp; API surface</div>
+            <strong>REST + MCP + Webhooks</strong>
+            <span>OpenAPI 3.1 endpoints, 14 MCP tools (read-only by default), and HMAC-SHA256 webhooks.</span>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-kicker">Zero lock-in</div>
+            <strong>Schema v1.0.0</strong>
+            <span>Export and import your entire workspace in a documented, SemVer-governed JSON format.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connected System Architecture Diagram -->
+      <section class="section section-subtle" id="architecture" aria-labelledby="arch-title">
+        <div class="shell">
+          <div class="section-header centered">
+            <p class="eyebrow">System architecture</p>
+            <h2 id="arch-title">One permission engine across people, APIs, and AI agents.</h2>
+            <p class="lead">
+              Every UI action, REST endpoint, and MCP tool runs through the same role checks, blind-scorecard rules, and Postgres row-level policies — inside infrastructure you control.
+            </p>
+          </div>
+
+          <div class="arch-diagram" aria-label="PennyATS data and access architecture">
+            <div class="arch-col">
+              <div class="arch-col-label">01 · Inputs &amp; Actors</div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>Hiring Team</strong>
+                  <span class="node-tag">8 role presets</span>
+                </div>
+                <p>Admins, recruiters, coordinators, hiring managers, interviewers, and executives with TOTP 2FA support.</p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>Public Careers Page</strong>
+                  <span class="node-tag">/careers</span>
+                </div>
+                <p>Served on your domain or subpath with <code>schema.org/JobPosting</code> JSON-LD and WCAG AA contrast checks.</p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>AI Agents &amp; Scripts</strong>
+                  <span class="node-tag">MCP + /api/v1</span>
+                </div>
+                <p>Claude, Cursor, ChatGPT, sourcing scripts, and schedulers acting through user-bound scoped API keys.</p>
+              </div>
+            </div>
+
+            <div class="arch-core">
+              <div>
+                <div class="arch-core-badge">PennyATS Core · Next.js 15 + TypeScript</div>
+                <h3 style="margin-top: 14px;">Shared Hiring &amp; Security Kernel</h3>
+              </div>
+              <div class="arch-layers">
+                <div class="arch-layer">
+                  <strong>Permission &amp; team scope</strong>
+                  <span>can(user, perm, jobId)</span>
+                </div>
+                <div class="arch-layer">
+                  <strong>Blind scorecard gate</strong>
+                  <span>hidden until author submits</span>
+                </div>
+                <div class="arch-layer">
+                  <strong>Optional AI redaction</strong>
+                  <span>[EMAIL_1] · [PHONE_1] · [URL_1]</span>
+                </div>
+                <div class="arch-layer">
+                  <strong>Transactional webhooks</strong>
+                  <span>HMAC-SHA256 · thin ID payloads</span>
+                </div>
+                <div class="arch-layer">
+                  <strong>Immutable audit trail</strong>
+                  <span>user · api_key · agent · system</span>
+                </div>
+              </div>
+              <a class="inline-link" href="docs-security.html" style="color: var(--emerald-bright);">Inspect the security &amp; RLS model →</a>
+            </div>
+
+            <div class="arch-col">
+              <div class="arch-col-label">02 · Your Infrastructure</div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>PostgreSQL 13+</strong>
+                  <span class="node-tag">NOBYPASSRLS</span>
+                </div>
+                <p>Runs as restricted <code>pennyats_app</code> role with transaction-local <code>pennyats.actor_id</code> enforcement.</p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>Persistent Resume Volume</strong>
+                  <span class="node-tag">STORAGE_DIR</span>
+                </div>
+                <p>Local volume storage served strictly as attachment downloads — never rendered inline in the browser.</p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-head">
+                  <strong>Portable Workspace JSON</strong>
+                  <span class="node-tag">v1.0.0</span>
+                </div>
+                <p>Deterministic export and idempotent single-transaction import verified in CI against schema drift.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactile Bento Grid: Economics, Blind Scorecards, RBAC, BYOK AI -->
+      <section class="section" id="differentiators" aria-labelledby="diff-title">
+        <div class="shell">
+          <div class="section-header">
+            <p class="eyebrow">Built differently</p>
+            <h2 id="diff-title">Everyday ATS rigor without the per-seat tax.</h2>
+            <p class="lead">
+              PennyATS focuses on the structured recruiting workflows startups and growing teams use every day — backed by verifiable code instead of vendor lock-in.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Wide Bento Card: Cost Comparison -->
+            <article class="bento-card wide">
+              <div class="bento-copy">
+                <p class="eyebrow">Predictable economics</p>
+                <h3>Stop rationing interviewer logins to control your ATS bill.</h3>
+                <p>
+                  Hosted recruiting platforms bundle infrastructure and support into recurring software contracts. With PennyATS, the software license is $0 — you pay your cloud provider directly for a small server, Postgres, and backups, and own the ops.
+                </p>
+                <ul class="micro-bullets">
+                  <li>no per-seat software fee</li>
+                  <li>unlimited API keys</li>
+                  <li>self-hosted tradeoffs documented</li>
+                </ul>
+                <p style="margin-top: 20px;">
+                  <a class="inline-link" href="why.html#cost-comparison">See the cited cost &amp; ops breakdown →</a>
+                </p>
+              </div>
+
+              <div class="ui-window" aria-label="Illustrative monthly infrastructure comparison">
+                <div class="ui-window-bar">
+                  <span>cost-model · checked Nov 27, 2026</span>
+                  <span>USD / month</span>
+                </div>
+                <div class="ui-window-body">
+                  <div class="ui-row">
+                    <span>Hosted ATS (Ashby Foundations published tier)</span>
+                    <span><span class="strike-price">$400.00/mo</span> <span class="ui-pill slate">vendor quote</span></span>
+                  </div>
+                  <div class="ui-row">
+                    <span>Basic VM (2 vCPU · 4 GiB RAM · 80 GiB SSD)</span>
+                    <span class="good-price">$24.00/mo</span>
+                  </div>
+                  <div class="ui-row">
+                    <span>Weekly host backup + DigitalOcean Spaces copy</span>
+                    <span class="good-price">$9.80/mo</span>
+                  </div>
+                  <div class="ui-row highlight">
+                    <strong>Illustrative self-hosted infra total</strong>
+                    <span class="good-price">$33.80/mo · $0/seat</span>
+                  </div>
+                </div>
+                <div class="ui-window-foot">
+                  ✓ Excludes domain, SMTP, optional AI tokens, &amp; operator maintenance time
+                </div>
+              </div>
+            </article>
+
+            <!-- Bento Card 2: Blind Scorecards -->
+            <article class="bento-card">
+              <div class="bento-copy">
+                <p class="eyebrow">Unbiased hiring loops</p>
+                <h3>Scorecards stay locked until you submit yours.</h3>
+                <p>
+                  Prevent groupthink in debriefs. Interviewers only see jobs they are assigned to, and other panelists’ ratings stay hidden in the UI, REST API, MCP server, and database RLS until their own review is recorded.
+                </p>
+              </div>
+              <div class="ui-window" aria-label="Blind scorecard visibility example">
+                <div class="ui-window-bar">
+                  <span>panel-reviews · Senior Backend Engineer</span>
+                  <span>Onsite stage</span>
+                </div>
+                <div class="ui-window-body">
+                  <div class="ui-row">
+                    <span><strong>Dana Lee</strong> · System Design</span>
+                    <span class="ui-pill amber">Hidden until you submit</span>
+                  </div>
+                  <div class="ui-row">
+                    <span><strong>Marcus Chen</strong> · API Architecture</span>
+                    <span class="ui-pill amber">Hidden until you submit</span>
+                  </div>
+                  <div class="ui-row locked">
+                    <span>🔒 Submit your scorecard to unlock 2 panel reviews (<code>hidden_count: 2</code>)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bento Card 3: Optional AI & Agent Safety -->
+            <article class="bento-card">
+              <div class="bento-copy">
+                <p class="eyebrow">Optional AI &amp; MCP guardrails</p>
+                <h3>AI stays off by default — and agents ask before acting.</h3>
+                <p>
+                  No AI buttons appear until an admin supplies an Anthropic, OpenAI, or compatible local endpoint key. Before prompts leave your server, pattern redaction strips emails, phones, and URLs.
+                </p>
+              </div>
+              <div class="ui-window" aria-label="Agent and AI safety controls">
+                <div class="ui-window-bar">
+                  <span>pennyats-mcp · safety defaults</span>
+                  <span>stdio / HTTP</span>
+                </div>
+                <div class="ui-window-body">
+                  <div class="ui-row">
+                    <span>Default server mode</span>
+                    <span class="ui-pill green">Read-only (9 tools)</span>
+                  </div>
+                  <div class="ui-row">
+                    <span><code>reject_application</code> / <code>delete_candidate</code></span>
+                    <span class="ui-pill amber">Requires confirm: true</span>
+                  </div>
+                  <div class="ui-row">
+                    <span>PII redaction before model context</span>
+                    <span class="ui-pill slate">ada@… → [EMAIL_1]</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- High-Contrast Dark Developer Platform Showcase -->
+      <section class="section section-dark" id="developers" aria-labelledby="dev-title">
+        <div class="shell">
+          <div class="split-grid">
+            <div>
+              <p class="eyebrow">Agent-ready developer platform</p>
+              <h2 id="dev-title">Operate your entire recruiting pipeline from code or Claude.</h2>
+              <p class="lead">
+                The API isn’t a bolted-on webhook shim. Moving an application via <code>/api/v1</code> executes the exact same TypeScript workflow as dragging a card on the board — logging stage history, creating stage interviews, and queuing signed webhooks.
+              </p>
+              <ul class="check-list" style="margin-top: 26px;">
+                <li style="color: var(--obsidian-text);">OpenAPI 3.1 spec served live at <code>/api/v1/openapi.json</code></li>
+                <li style="color: var(--obsidian-text);">18 granular scopes mapped to named role permissions</li>
+                <li style="color: var(--obsidian-text);">Official MCP server for Claude Desktop, Claude Code, Cursor, &amp; HTTP</li>
+                <li style="color: var(--obsidian-text);">Thin HMAC-SHA256 webhooks that keep candidate PII inside your DB</li>
+              </ul>
+              <div class="page-actions" style="margin-top: 32px;">
+                <a class="button button-emerald" href="docs-api.html">Explore API docs →</a>
+                <a class="button button-ghost-dark" href="docs-mcp.html">MCP setup guide</a>
+              </div>
+            </div>
+
+            <div data-tabs>
+              <div class="dev-tabs-bar" role="tablist" aria-label="Developer integration examples">
+                <button class="dev-tab is-active" role="tab" id="dev-tab-api" aria-selected="true" aria-controls="dev-panel-api">REST API</button>
+                <button class="dev-tab" role="tab" id="dev-tab-mcp" aria-selected="false" aria-controls="dev-panel-mcp">MCP Server</button>
+                <button class="dev-tab" role="tab" id="dev-tab-webhook" aria-selected="false" aria-controls="dev-panel-webhook">Webhooks</button>
+                <button class="dev-tab" role="tab" id="dev-tab-schema" aria-selected="false" aria-controls="dev-panel-schema">Open Schema</button>
+              </div>
+
+              <div role="tabpanel" id="dev-panel-api" aria-labelledby="dev-tab-api">
+                <div class="code-frame" style="margin-top: 0;">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-lang">bash</span> <span>Add &amp; advance a candidate via /api/v1</span></div>
+                    <button class="copy-btn" type="button" data-copy>Copy</button>
+                  </div>
+                  <pre><code><span class="tok-cm"># 1. Add candidate with a user-bound scoped API key</span>
+<span class="tok-kw">curl</span> <span class="tok-flag">-X POST</span> https://ats.example.com/api/v1/candidates \
+  <span class="tok-flag">-H</span> <span class="tok-str">"Authorization: Bearer $PENNYATS_API_KEY"</span> \
+  <span class="tok-flag">-H</span> <span class="tok-str">"Content-Type: application/json"</span> \
+  <span class="tok-flag">-d</span> <span class="tok-str">'{
+    "job_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+    "full_name": "Ada Lovelace",
+    "email": "ada@example.com",
+    "source": "Referral"
+  }'</span>
+
+<span class="tok-cm"># 2. Advance stage (creates planned interviews + fires webhook)</span>
+<span class="tok-kw">curl</span> <span class="tok-flag">-X POST</span> https://ats.example.com/api/v1/applications/$APP_ID/move \
+  <span class="tok-flag">-H</span> <span class="tok-str">"Authorization: Bearer $PENNYATS_API_KEY"</span> \
+  <span class="tok-flag">-H</span> <span class="tok-str">"Content-Type: application/json"</span> \
+  <span class="tok-flag">-d</span> <span class="tok-str">'{"stage_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}'</span></code></pre>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="dev-panel-mcp" aria-labelledby="dev-tab-mcp" hidden>
+                <div class="code-frame" style="margin-top: 0;">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-lang">json</span> <span>claude_desktop_config.json / .cursor/mcp.json</span></div>
+                    <button class="copy-btn" type="button" data-copy>Copy</button>
+                  </div>
+                  <pre><code>{
+  <span class="tok-prop">"mcpServers"</span>: {
+    <span class="tok-prop">"pennyats"</span>: {
+      <span class="tok-prop">"command"</span>: <span class="tok-str">"npx"</span>,
+      <span class="tok-prop">"args"</span>: [
+        <span class="tok-str">"-y"</span>,
+        <span class="tok-str">"tsx"</span>,
+        <span class="tok-str">"/path/to/PennyATS/packages/mcp/src/cli.ts"</span>
+      ],
+      <span class="tok-prop">"env"</span>: {
+        <span class="tok-prop">"PENNYATS_URL"</span>: <span class="tok-str">"https://ats.example.com"</span>,
+        <span class="tok-prop">"PENNYATS_API_KEY"</span>: <span class="tok-str">"pats_1a2b3c4d_..."</span>
+      }
+    }
+  }
+}</code></pre>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="dev-panel-webhook" aria-labelledby="dev-tab-webhook" hidden>
+                <div class="code-frame" style="margin-top: 0;">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-lang">ts</span> <span>Verify PennyATS-Signature HMAC-SHA256</span></div>
+                    <button class="copy-btn" type="button" data-copy>Copy</button>
+                  </div>
+                  <pre><code><span class="tok-kw">import</span> { createHmac, timingSafeEqual } <span class="tok-kw">from</span> <span class="tok-str">"node:crypto"</span>;
+
+<span class="tok-kw">export function</span> <span class="tok-fn">verifyWebhook</span>(secret: string, raw: string, sig: string) {
+  <span class="tok-kw">const</span> parts = Object.<span class="tok-fn">fromEntries</span>(sig.<span class="tok-fn">split</span>(<span class="tok-str">","</span>).<span class="tok-fn">map</span>((p) =&gt; p.<span class="tok-fn">split</span>(<span class="tok-str">"="</span>, <span class="tok-num">2</span>)));
+  <span class="tok-kw">const</span> t = <span class="tok-fn">Number</span>(parts.t);
+  <span class="tok-kw">if</span> (!Number.<span class="tok-fn">isInteger</span>(t) || Math.<span class="tok-fn">abs</span>(Date.<span class="tok-fn">now</span>() / <span class="tok-num">1000</span> - t) &gt; <span class="tok-num">300</span>) <span class="tok-kw">return false</span>;
+  <span class="tok-kw">const</span> expected = Buffer.<span class="tok-fn">from</span>(
+    <span class="tok-fn">createHmac</span>(<span class="tok-str">"sha256"</span>, secret).<span class="tok-fn">update</span>(`${t}.${raw}`).<span class="tok-fn">digest</span>(<span class="tok-str">"hex"</span>)
+  );
+  <span class="tok-kw">const</span> given = Buffer.<span class="tok-fn">from</span>(parts.v1 ?? <span class="tok-str">""</span>);
+  <span class="tok-kw">return</span> expected.length === given.length &amp;&amp; <span class="tok-fn">timingSafeEqual</span>(expected, given);
+}</code></pre>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="dev-panel-schema" aria-labelledby="dev-tab-schema" hidden>
+                <div class="code-frame" style="margin-top: 0;">
+                  <div class="code-head">
+                    <div class="code-title"><span class="code-lang">bash</span> <span>Export &amp; import workspace (Schema v1.0.0)</span></div>
+                    <button class="copy-btn" type="button" data-copy>Copy</button>
+                  </div>
+                  <pre><code><span class="tok-cm"># Export jobs, candidates, stage events, interviews &amp; scorecards</span>
+<span class="tok-kw">pnpm</span> data:export <span class="tok-flag">--out</span> pennyats-export.json
+
+<span class="tok-cm"># Idempotent single-transaction import into another instance</span>
+<span class="tok-kw">pnpm</span> data:import pennyats-export.json
+
+<span class="tok-cm"># Validate against JSON Schema draft 2020-12</span>
+<span class="tok-cm"># docs/schema/v1/export.schema.json</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="shell faq-layout">
+          <div>
+            <p class="eyebrow">Questions &amp; tradeoffs</p>
+            <h2 id="faq-title">Clear answers before you deploy.</h2>
+            <p class="lead" style="font-size: 16px;">
+              PennyATS is an early-preview open-source project. We document what ships today, what remains on the roadmap, and what self-hosting requires.
+            </p>
+            <p style="margin-top: 20px;">
+              <a class="inline-link" href="docs.html">Browse full technical documentation →</a>
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is there a hosted cloud version or live public demo?</summary>
+              <div class="faq-answer">
+                Not yet. PennyATS is free, self-hosted software — there is no managed cloud offering today. Demo mode with synthetic recruiting data and scheduled resets is built and smoke-tested in CI, and you can <a href="docs.html#demo-mode">run the demo locally with Docker Compose</a> while public demo hosting is being prepared.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does PennyATS compare to Ashby and Greenhouse today?</summary>
+              <div class="faq-answer">
+                PennyATS covers everyday startup hiring: jobs, custom stages, public careers pages with <code>JobPosting</code> JSON-LD, candidate review, interview loops, blind scorecards, core recruiting reports, privacy exports/purges, a REST API, and an MCP server. Mature hosted suites still offer managed infrastructure, vendor support SLAs, offer letters/e-signatures, agency portals, and broader native job-board distribution. See <a href="why.html">Why PennyATS</a> and the <a href="roadmap.html">Roadmap</a>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do I need terminal experience to put PennyATS online?</summary>
+              <div class="faq-answer">
+                We ship a Render blueprint and Railway configuration that provision the web service, PostgreSQL database, persistent resume disk, and <code>AUTH_SECRET</code> in your own hosting account. Note that while the one-click container image is smoke-tested in CI, a clean-account walkthrough and screenshots are still tracked in <a href="docs-deploy.html#one-click">the hosted deployment guide</a>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is candidate data sent to AI models?</summary>
+              <div class="faq-answer">
+                No AI calls happen unless an administrator configures an API key and turns specific AI features on. When enabled, pattern-based redaction replaces emails, phone numbers, and URLs before text is sent to the model (it does not reliably detect names). You can also point <code>AI_BASE_URL</code> at a self-hosted OpenAI-compatible model.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can we migrate active candidates from spreadsheets or another ATS?</summary>
+              <div class="faq-answer">
+                Yes, for current candidate and application rows. The built-in CSV importer maps Greenhouse-style or custom headers (up to 500 rows / 2 MB per batch) and deduplicates by email. Historical stage timelines, notes, scorecards, and resume binaries do not transfer via CSV — see <a href="docs-schema.html#csv-migration">the migration guide</a>.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Band -->
+      <section class="section section-subtle">
+        <div class="shell">
+          <div class="cta-band">
+            <div>
+              <h2>Ready to own your recruiting stack?</h2>
+              <p>Spin up PennyATS locally in minutes, follow the production Docker Compose guide, or read the in-site API and MCP documentation.</p>
+            </div>
+            <div class="cta-band-actions">
+              <a class="button button-emerald" href="get-started.html">Get started →</a>
+              <a class="button button-ghost-dark" href="docs.html">Read the docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>PennyATS</span>
+            </a>
+            <p>Open-source applicant tracking infrastructure on your own Postgres database. MIT licensed, optional BYOK AI.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="use-cases.html">Use cases</a></li>
+              <li><a href="why.html">Why PennyATS</a></li>
+              <li><a href="security.html">Security &amp; trust</a></li>
+              <li><a href="roadmap.html">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Documentation</h4>
+            <ul>
+              <li><a href="docs.html">Quickstart &amp; overview</a></li>
+              <li><a href="docs-deploy.html">Deployment &amp; env vars</a></li>
+              <li><a href="docs-careers.html">Careers page &amp; domains</a></li>
+              <li><a href="docs-api.html">REST API &amp; webhooks</a></li>
+              <li><a href="docs-mcp.html">MCP server &amp; agents</a></li>
+              <li><a href="docs-schema.html">Open data schema</a></li>
+              <li><a href="docs-security.html">RLS, auth &amp; compliance</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Operate</h4>
+            <ul>
+              <li><a href="get-started.html">Get started</a></li>
+              <li><a href="implementation.html">Implementation rollout</a></li>
+              <li><a href="long-term-support.html">Long-term support</a></li>
+              <li><a href="https://github.com/PennyATS/PennyATS">GitHub repository ↗</a></li>
+              <li><a href="https://github.com/orgs/PennyATS/projects/1">Live project board ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>PennyATS · Free and open-source software under the MIT License.</span>
+          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

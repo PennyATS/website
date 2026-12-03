@@ -1,0 +1,9 @@
+{
+  "name": "pennyats-website",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check-site.mjs"
+  }
+}
