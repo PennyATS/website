@@ -59,7 +59,7 @@
           <p class="eyebrow">Product · Shipped today</p>
           <h1>Structured recruiting from open requisition to hiring decision.</h1>
           <p class="lead">
-            PennyATS ships a complete everyday core for early-stage and growing teams: jobs, careers pages, kanban pipelines, interview loops, blind scorecards, analytics, privacy tools, and agent-ready APIs. Every screenshot below comes from a real instance seeded with synthetic data.
+            PennyATS ships a complete everyday core for early-stage and growing teams: jobs, careers pages, kanban pipelines, interview loops, blind scorecards, analytics, privacy tools, candidate integrity checks, and agent-ready APIs. Every screenshot below comes from a real instance seeded with synthetic data.
           </p>
           <div class="page-actions">
             <a class="button button-primary" href="get-started.html">Deploy your instance →</a>
@@ -180,6 +180,58 @@
         </div>
       </section>
 
+      <!-- Story 5: Candidate Integrity -->
+      <section class="shell feature-story" id="integrity" aria-labelledby="integrity-title">
+        <div class="feature-copy">
+          <p class="eyebrow">05 · Candidate Integrity</p>
+          <h2 id="integrity-title">Review suspicious applications without handing the decision to a black box.</h2>
+          <p>
+            Native, deterministic checks run on apply, candidate add, and CSV import, then show observations on an Integrity tab and a review list. Every observation names its rule, shows its evidence, and says what it can and cannot establish. A person reviews each one; nothing rejects a candidate, moves a stage, or emails an applicant.
+          </p>
+          <ul class="check-list">
+            <li>Shared phone numbers and normalized profile URLs across records</li>
+            <li>Possible duplicate records, identical resume files, and local resume text similarity</li>
+            <li>Submission-rate and email-confirmation signals with configurable rules</li>
+            <li>Dedicated integrity permissions, adjustable per role; related records you cannot see are counted, never identified</li>
+            <li>Read access through <code>GET /candidates/{id}/integrity</code> and the <code>get_candidate_integrity</code> MCP tool</li>
+          </ul>
+          <p style="margin-top: 18px;">
+            <strong>Not built yet:</strong> AI-assisted factual discrepancy analysis (<a href="https://github.com/PennyATS/PennyATS/issues/218">#218 ↗</a>), provider-neutral verification integrations (<a href="https://github.com/PennyATS/PennyATS/issues/220">#220 ↗</a>), and integrity analytics (<a href="https://github.com/PennyATS/PennyATS/issues/219">#219 ↗</a>). Employment-date and claimed-experience checks do not exist because PennyATS stores no structured data for them.
+          </p>
+          <p style="margin-top: 18px;">
+            <a class="inline-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/integrity/checks.md">Read the published rules ↗</a> · <a class="inline-link" href="https://github.com/PennyATS/PennyATS/blob/main/docs/integrity/architecture.md">Architecture ↗</a>
+          </p>
+        </div>
+        <div class="ui-window" aria-label="Illustrative integrity observations">
+          <div class="ui-window-bar">
+            <span>ats.acme.com/candidates/profile · Integrity</span>
+            <span>Synthetic data</span>
+          </div>
+          <div class="ui-window-body">
+            <div class="ui-row">
+              <span>Same phone number on 2 records <code>phone.shared</code></span>
+              <span class="ui-pill amber">Needs review</span>
+            </div>
+            <div class="ui-row">
+              <span>Possible duplicate record <code>candidate.possible_duplicate</code></span>
+              <span class="ui-pill amber">Needs review</span>
+            </div>
+            <div class="ui-row">
+              <span>Identical resume file on 2 records <code>document.identical</code></span>
+              <span class="ui-pill amber">Needs review</span>
+            </div>
+            <div class="ui-row">
+              <span>Email address not yet confirmed <code>email.unverified</code></span>
+              <span class="ui-pill slate">Neutral status</span>
+            </div>
+            <div class="ui-row locked">
+              <span>Observations only. There is no score, and a finding never sets a rejection reason.</span>
+            </div>
+          </div>
+          <div class="ui-window-foot">✓ Runs on your server. No AI key or external service required.</div>
+        </div>
+      </section>
+
       <!-- Capability Matrix: Shipped vs Planned -->
       <section class="section section-subtle" id="inventory" aria-labelledby="matrix-title">
         <div class="shell">
@@ -217,13 +269,13 @@
                 <tr>
                   <th scope="row">REST API, OpenAPI, &amp; webhooks</th>
                   <td><span class="status available">Shipped</span></td>
-                  <td>User-bound <code>pats_…</code> keys, 18 scopes, cursor pagination, HMAC-SHA256 webhooks with exponential retry.</td>
+                  <td>User-bound <code>pats_…</code> keys, 21 scopes, cursor pagination, HMAC-SHA256 webhooks with exponential retry.</td>
                   <td><a href="docs-api.html">API reference →</a></td>
                 </tr>
                 <tr>
                   <th scope="row">MCP server for AI assistants</th>
                   <td><span class="status available">Shipped</span></td>
-                  <td>14 MCP tools over stdio or streamable HTTP; read-only default, PII redaction, and <code>confirm: true</code> destructive previews.</td>
+                  <td>15 MCP tools over stdio or streamable HTTP; read-only default, PII redaction, and <code>confirm: true</code> destructive previews.</td>
                   <td><a href="docs-mcp.html">MCP docs →</a></td>
                 </tr>
                 <tr>
@@ -239,9 +291,45 @@
                   <td><a href="docs-schema.html#csv-migration">Migration docs →</a></td>
                 </tr>
                 <tr>
-                  <th scope="row">Field-level encryption &amp; SSO</th>
+                  <th scope="row">Candidate integrity checks</th>
+                  <td><span class="status available">Shipped</span></td>
+                  <td>Deterministic observations on apply, add, and import: shared phone and profile URL, possible duplicates, identical and similar resumes, submission rate, email confirmation. Observations only, no scores, human review required.</td>
+                  <td><a href="#integrity">Details →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">AI discrepancy analysis, verification providers, &amp; integrity analytics</th>
                   <td><span class="status planned">Planned</span></td>
-                  <td>Additional sensitive-field encryption (#118) and enterprise SAML/OIDC single sign-on (#104) are tracked on the roadmap.</td>
+                  <td>Optional bring-your-own-key analysis (<a href="https://github.com/PennyATS/PennyATS/issues/218">#218</a>), research-gated verification integrations (<a href="https://github.com/PennyATS/PennyATS/issues/220">#220</a>), and integrity analytics (<a href="https://github.com/PennyATS/PennyATS/issues/219">#219</a>) are not built.</td>
+                  <td><a href="roadmap.html">Roadmap →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Dashboards, custom roles, &amp; settings</th>
+                  <td><span class="status available">Shipped</span></td>
+                  <td>Customizable Home dashboard, Executive dashboard (KPIs, plan, pipeline, hires, sources, process health), custom roles editor, settings hub, personal settings, notifications, and light/dark theme.</td>
+                  <td><a href="docs.html#first-hour">Quickstart →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Audit log &amp; upload safety</th>
+                  <td><span class="status available">Shipped</span></td>
+                  <td>Access and configuration audit log with filters, CSV export, and retention; resume content validation; optional malware scan with quarantine gating; S3-compatible private uploads with orphan cleanup.</td>
+                  <td><a href="docs-security.html">Security docs →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Backups, recovery &amp; readiness probes</th>
+                  <td><span class="status planned">In progress</span></td>
+                  <td>Portable backup sets, an isolated restore drill, scheduled encrypted capture with retention and alerts, and database, storage, scanner, backup, and job readiness signals are merged. Provider runbooks and measured recovery objectives remain open (<a href="https://github.com/PennyATS/PennyATS/issues/177">#177</a>, <a href="https://github.com/PennyATS/PennyATS/issues/179">#179</a>). Operators still own off-host destinations and keys.</td>
+                  <td><a href="long-term-support.html">Operations →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Field-level encryption</th>
+                  <td><span class="status planned">Partial</span></td>
+                  <td>Voluntary EEO fields are encrypted with rotatable keys, and resume files and integration secrets are sealed (<a href="https://github.com/PennyATS/PennyATS/issues/118">#118</a>). Contact details stay plaintext so search keeps working, and host volume encryption is an operator duty.</td>
+                  <td><a href="docs-security.html">Security docs →</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">SSO &amp; enforceable account policy</th>
+                  <td><span class="status planned">Planned</span></td>
+                  <td>Google and Microsoft OIDC single sign-on (<a href="https://github.com/PennyATS/PennyATS/issues/104">#104</a>) and enforceable MFA, password policy, and session timeouts (<a href="https://github.com/PennyATS/PennyATS/issues/234">#234</a>) are tracked on the roadmap. TOTP 2FA and session revocation ship today.</td>
                   <td><a href="roadmap.html">Roadmap →</a></td>
                 </tr>
                 <tr>

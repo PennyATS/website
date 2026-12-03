@@ -128,15 +128,45 @@
                   <td><a href="docs-security.html#compliance">Compliance boundaries →</a></td>
                 </tr>
                 <tr>
-                  <th scope="row">Field-level encryption &amp; SSO</th>
-                  <td><span class="status planned">Planned</span></td>
-                  <td>Broader sensitive-field encryption at rest (#118), SAML/OIDC SSO (#104), and org-wide MFA enforcement (#103) remain open.</td>
+                  <th scope="row">Candidate integrity checks</th>
+                  <td><span class="status available">Implemented</span></td>
+                  <td>Deterministic observations for human review (shared contact details, duplicates, identical resumes, submission rate). No scores, no automatic rejection, no cross-organization matching. Dedicated <code>integrity.*</code> permissions, workspace-scoped row-level security, and related records you cannot see are counted, never identified.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/blob/main/docs/integrity/checks.md">Published rules ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Audit log</th>
+                  <td><span class="status available">Implemented</span></td>
+                  <td>Access and configuration changes are logged with filters, CSV export, and retention settings. Deployment-specific verification remains an operator task.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/102">Issue #102 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Upload safety</th>
+                  <td><span class="status available">Implemented</span></td>
+                  <td>Resume content validation before storage, optional malware scanning with quarantine gating, and private S3-compatible storage with orphan cleanup. Scanner-outage policy polish remains open.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/180">Issue #180 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Field and file encryption</th>
+                  <td><span class="status planned">Partial</span></td>
+                  <td>Voluntary EEO fields are encrypted with rotatable keys, and resume files and integration secrets are sealed. Contact details stay plaintext so search works; host PostgreSQL and storage encryption is an operator duty.</td>
                   <td><a href="https://github.com/PennyATS/PennyATS/issues/118">Issue #118 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">SSO &amp; enforceable account policy</th>
+                  <td><span class="status planned">Planned</span></td>
+                  <td>SAML/OIDC SSO (#104) and enforceable org-wide MFA, password policy, and session timeouts (#234) are not built. Optional TOTP 2FA ships today.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/234">Issue #234 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Independent security assessment</th>
+                  <td><span class="status planned">Planned</span></td>
+                  <td>No third-party penetration test has been done. CI checks and the published threat model are evidence, not a certification. An assessment and tracked remediation come before any security-launch claim.</td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/196">Issue #196 ↗</a></td>
                 </tr>
                 <tr>
                   <th scope="row">TLS, network, &amp; off-host backups</th>
                   <td><span class="status operator">Operator</span></td>
-                  <td>Reverse-proxy HTTPS, firewalling port 5432, encrypted off-host Postgres + resume backups, restore drills, and timely upgrades.</td>
+                  <td>Reverse-proxy HTTPS, firewalling port 5432, encrypted off-host Postgres + resume backups, restore drills, and timely upgrades. Portable backup sets, a restore drill, and scheduled encrypted capture are merged; destinations, keys, and recovery objectives stay with you.</td>
                   <td><a href="docs-deploy.html#backups">Backup guide →</a></td>
                 </tr>
               </tbody>
