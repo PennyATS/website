@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
-    <meta name="description" content="PennyATS REST API (/api/v1) and signed webhooks reference: user-bound pats_ keys, 18 scopes, endpoints table, error codes, pagination, and HMAC verification." />
+    <meta name="description" content="PennyATS REST API (/api/v1) and signed webhooks reference: user-bound pats_ keys, 21 scopes, endpoints table, error codes, pagination, and HMAC verification." />
     <title>REST API &amp; Signed Webhooks — PennyATS Docs</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
@@ -161,6 +161,7 @@
                 <tr><td><code>interviews:read</code> / <code>interviews:write</code></td><td>View, add, schedule, complete, cancel, and restore interviews</td><td><code>interviews.view</code> / <code>interviews.schedule</code></td></tr>
                 <tr><td><code>reports:read</code></td><td>Run recruiting report tables</td><td><code>reports.view</code></td></tr>
                 <tr><td><code>templates:read</code> / <code>emails:send</code></td><td>List templates, draft emails, and send candidate template emails</td><td><code>templates.view</code> / <code>email.send</code></td></tr>
+                <tr><td><code>integrity:read</code></td><td>Read integrity observations and email confirmation status (not ticked by default on the new-key form)</td><td><code>integrity.view</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -221,6 +222,11 @@
                   <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>
                   <td><code>/api/v1/candidates/{id}/notes</code></td>
                   <td><code>notes:read</code>, <code>notes:write</code></td>
+                </tr>
+                <tr>
+                  <td><span class="method method-get">GET</span></td>
+                  <td><code>/api/v1/candidates/{id}/integrity</code></td>
+                  <td><code>integrity:read</code></td>
                 </tr>
                 <tr>
                   <td><span class="method method-get">GET</span><span class="method method-post">POST</span></td>

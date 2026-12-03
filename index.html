@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
-    <meta name="description" content="PennyATS is an open-source, self-hosted applicant tracking system that runs on your own Postgres database with blind scorecards, RBAC, REST API, and an MCP server." />
+    <meta name="description" content="PennyATS is an open-source, self-hosted applicant tracking system that runs on your own Postgres database with blind scorecards, RBAC, candidate integrity checks, REST API, and an MCP server." />
     <meta property="og:title" content="PennyATS — Open-source recruiting infrastructure on your Postgres" />
     <meta property="og:description" content="Run jobs, pipelines, blind scorecards, careers pages, and agent-ready workflows on your own Postgres database with $0 per-seat software licensing." />
     <meta property="og:type" content="website" />
@@ -190,7 +190,7 @@
           <div class="fact-cell">
             <div class="fact-kicker">Agent &amp; API surface</div>
             <strong>REST + MCP + Webhooks</strong>
-            <span>OpenAPI 3.1 endpoints, 14 MCP tools (read-only by default), and HMAC-SHA256 webhooks.</span>
+            <span>OpenAPI 3.1 endpoints, 15 MCP tools (read-only by default), and HMAC-SHA256 webhooks.</span>
           </div>
           <div class="fact-cell">
             <div class="fact-kicker">Zero lock-in</div>
@@ -258,6 +258,10 @@
                 <div class="arch-layer">
                   <strong>Transactional webhooks</strong>
                   <span>HMAC-SHA256 · thin ID payloads</span>
+                </div>
+                <div class="arch-layer">
+                  <strong>Integrity observations</strong>
+                  <span>rules explain themselves · no scores</span>
                 </div>
                 <div class="arch-layer">
                   <strong>Immutable audit trail</strong>
@@ -401,7 +405,7 @@
                 <div class="ui-window-body">
                   <div class="ui-row">
                     <span>Default server mode</span>
-                    <span class="ui-pill green">Read-only (9 tools)</span>
+                    <span class="ui-pill green">Read-only (10 tools)</span>
                   </div>
                   <div class="ui-row">
                     <span><code>reject_application</code> / <code>delete_candidate</code></span>
@@ -410,6 +414,49 @@
                   <div class="ui-row">
                     <span>PII redaction before model context</span>
                     <span class="ui-pill slate">ada@… → [EMAIL_1]</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bento Card 4: Candidate Integrity -->
+            <article class="bento-card wide" id="integrity">
+              <div class="bento-copy">
+                <p class="eyebrow">Candidate integrity</p>
+                <h3>Spot duplicate and suspicious applications, then let a person decide.</h3>
+                <p>
+                  Deterministic checks run when someone applies, when you add a candidate, and when you import a CSV. They flag shared phone numbers and profile URLs, possible duplicate records, identical resume files, and unusual submission volume. Each observation states the rule, the evidence, and what the rule cannot prove. No AI key, paid API, or cloud service is needed.
+                </p>
+                <ul class="micro-bullets">
+                  <li>observations, not verdicts</li>
+                  <li>no scores or auto-reject</li>
+                  <li>this workspace only</li>
+                </ul>
+                <p style="margin-top: 20px;">
+                  <a class="inline-link" href="features.html#integrity">See what ships and what is still planned →</a>
+                </p>
+              </div>
+
+              <div class="ui-window" aria-label="Illustrative integrity observations on a candidate record">
+                <div class="ui-window-bar">
+                  <span>integrity · Candidate record</span>
+                  <span>Synthetic data</span>
+                </div>
+                <div class="ui-window-body">
+                  <div class="ui-row">
+                    <span>Same phone number on 2 records <code>phone.shared</code></span>
+                    <span class="ui-pill amber">Needs review</span>
+                  </div>
+                  <div class="ui-row">
+                    <span>Identical resume file on 2 records <code>document.identical</code></span>
+                    <span class="ui-pill amber">Needs review</span>
+                  </div>
+                  <div class="ui-row">
+                    <span>Related record you cannot view</span>
+                    <span class="ui-pill slate">Counted, not identified</span>
+                  </div>
+                  <div class="ui-row locked">
+                    <span>Review actions: reviewed · dismissed · resolved. Nothing here rejects a candidate.</span>
                   </div>
                 </div>
               </div>
@@ -430,7 +477,7 @@
               </p>
               <ul class="check-list" style="margin-top: 26px;">
                 <li style="color: var(--obsidian-text);">OpenAPI 3.1 spec served live at <code>/api/v1/openapi.json</code></li>
-                <li style="color: var(--obsidian-text);">18 granular scopes mapped to named role permissions</li>
+                <li style="color: var(--obsidian-text);">21 granular scopes mapped to named role permissions</li>
                 <li style="color: var(--obsidian-text);">Official MCP server for Claude Desktop, Claude Code, Cursor, &amp; HTTP</li>
                 <li style="color: var(--obsidian-text);">Thin HMAC-SHA256 webhooks that keep candidate PII inside your DB</li>
               </ul>
@@ -573,6 +620,13 @@
               <summary>Do I need terminal experience to put PennyATS online?</summary>
               <div class="faq-answer">
                 We ship a Render blueprint and Railway configuration that provision the web service, PostgreSQL database, persistent resume disk, and <code>AUTH_SECRET</code> in your own hosting account. Note that while the one-click container image is smoke-tested in CI, a clean-account walkthrough and screenshots are still tracked in <a href="docs-deploy.html#one-click">the hosted deployment guide</a>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does PennyATS detect fake or fraudulent applications?</summary>
+              <div class="faq-answer">
+                It surfaces signals for a person to review. The built-in integrity checks look for shared phone numbers and profile URLs, possible duplicate records, identical resume files, rapid repeat submissions, and unconfirmed email addresses, and they never reject a candidate or change a stage. There are no risk scores, no cross-organization matching, and no shared blacklists. Optional AI-assisted discrepancy analysis, third-party verification integrations, and integrity analytics are still planned. Employment-date and claimed-experience checks are not built. See <a href="features.html#integrity">Candidate integrity</a> and the <a href="https://github.com/PennyATS/PennyATS/blob/main/docs/integrity/checks.md">published rule list ↗</a>.
               </div>
             </details>
 

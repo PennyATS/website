@@ -133,9 +133,15 @@
                 </tr>
                 <tr>
                   <th scope="row">2. Security &amp; access</th>
-                  <td>Active session revocation &amp; TOTP 2FA slices (#103); remaining org MFA policy, field-level encryption (#118), and SSO (#104)</td>
-                  <td><span class="status planned">In progress / Planned</span></td>
-                  <td><a href="https://github.com/PennyATS/PennyATS/issues/103">#103 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/118">#118 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/104">#104 ↗</a></td>
+                  <td>Active session revocation, optional TOTP 2FA with recovery codes (#103), access and configuration audit log (#102), EEO field encryption (#118 slice)</td>
+                  <td><span class="status available">Shipped</span></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/103">#103 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/102">#102 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/118">#118 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">2. Security &amp; access</th>
+                  <td>Enforceable org-wide MFA, password policy, and session timeouts (#234); broader sensitive-data encryption beyond EEO fields, resume files, and integration secrets (#118); SSO (#104)</td>
+                  <td><span class="status planned">Planned</span></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/234">#234 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/118">#118 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/104">#104 ↗</a></td>
                 </tr>
                 <tr>
                   <th scope="row">3. Compliance &amp; candidate UX</th>
@@ -150,8 +156,26 @@
                   <td><a href="https://github.com/PennyATS/PennyATS/issues/10">#10 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/131">#131 ↗</a></td>
                 </tr>
                 <tr>
-                  <th scope="row">5. Later proposals</th>
-                  <td>Scheduling suite expansion (#43), agency portal (#24), sourcing extension (#26), expanded analytics (#28), offers &amp; e-sign</td>
+                  <th scope="row">5. Production readiness &amp; support</th>
+                  <td>Portable backup sets and restore drill, scheduled encrypted capture with retention and alerts, readiness probes, private S3-compatible uploads, malware scan with quarantine, and a supported-releases and maintenance policy (docs only) are merged. Provider runbooks, measured recovery objectives, severity-based fix targets, upgrade and rollback drills, load-test evidence, and an independent security assessment (#196) are not done. Pre-1.0, no SLA.</td>
+                  <td><span class="status planned">In progress</span></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/176">#176 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/177">#177 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/179">#179 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/180">#180 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/196">#196 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/197">#197 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">6. Proof &amp; verification</th>
+                  <td>Full hiring-cycle browser coverage is merged (#170). Published screenshots, demo video, cross-browser and mobile, role-specific, fresh-install, and external-service proof are outstanding.</td>
+                  <td><span class="status planned">In progress</span></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/125">#125 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/171">#171 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/172">#172 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/173">#173 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/174">#174 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/175">#175 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">7. Candidate integrity</th>
+                  <td>Phase 0 architecture, Phase 1 deterministic engine, and Phase 2 Integrity tab, review list, and local resume text analysis are shipped. Phase 3 optional AI discrepancy analysis, Phase 4 verification integrations (research-gated), and Phase 5 analytics are planned.</td>
+                  <td><span class="status planned">Phases 0–2 shipped</span></td>
+                  <td><a href="https://github.com/PennyATS/PennyATS/issues/214">#214 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/218">#218 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/220">#220 ↗</a> · <a href="https://github.com/PennyATS/PennyATS/issues/219">#219 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">8. Later proposals</th>
+                  <td>Scheduling suite expansion (#43), agency portal (#24), sourcing extension (#26), expanded analytics beyond the Executive dashboard (#28), optional in-app assistant (#233), offers &amp; e-sign</td>
                   <td><span class="status planned">Proposed / Deferred</span></td>
                   <td><a href="https://github.com/orgs/PennyATS/projects/1">Project board ↗</a></td>
                 </tr>

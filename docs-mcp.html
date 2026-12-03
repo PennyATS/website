@@ -123,7 +123,7 @@
         </section>
 
         <section class="docs-section" id="tools">
-          <h2>MCP tools catalog (14 tools)</h2>
+          <h2>MCP tools catalog (15 tools)</h2>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -141,6 +141,7 @@
                 <tr><td><code>list_jobs</code></td><td><span class="status available">read</span></td><td><code>jobs:read</code></td><td>Visible jobs along with their ordered pipeline stages.</td></tr>
                 <tr><td><code>list_applications</code></td><td><span class="status available">read</span></td><td><code>applications:read</code></td><td>Applications filtered by job, stage, status, or candidate.</td></tr>
                 <tr><td><code>get_scorecards</code></td><td><span class="status available">read</span></td><td><code>scorecards:read</code></td><td>Application scorecards with the blind-review rule enforced.</td></tr>
+                <tr><td><code>get_candidate_integrity</code></td><td><span class="status available">read</span></td><td><code>integrity:read</code></td><td>Integrity observations, review status, recent runs, and email confirmation. Observations only, no score.</td></tr>
                 <tr><td><code>run_report</code></td><td><span class="status available">read</span></td><td><code>reports:read</code></td><td>Funnel, jobs, trend, stages, sources, reasons, interviewers, apply.</td></tr>
                 <tr><td><code>list_email_templates</code></td><td><span class="status available">read</span></td><td><code>templates:read</code></td><td>Available candidate email templates.</td></tr>
                 <tr><td><code>draft_email</code></td><td><span class="status available">read</span></td><td><code>templates:read</code></td><td>Renders a template for an application without sending anything.</td></tr>
@@ -251,7 +252,7 @@ WEBHOOK_SECRET=whsec_... <span class="tok-kw">pnpm</span> <span class="tok-flag"
         <div class="docs-toc-title">On this page</div>
         <ul>
           <li><a href="#safety">Safe-by-default guardrails</a></li>
-          <li><a href="#tools">14 MCP tools catalog</a></li>
+          <li><a href="#tools">15 MCP tools catalog</a></li>
           <li><a href="#client-setup">Claude, Cursor &amp; HTTP</a></li>
           <li><a href="#integrations">Reference integrations</a></li>
         </ul>
