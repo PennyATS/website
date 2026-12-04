@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
     <meta name="description" content="Connect Claude Desktop, Claude Code, Cursor, or remote HTTP MCP clients to PennyATS with read-only defaults, PII redaction, and confirm:true destructive previews." />
-    <title>MCP Server &amp; Integrations — PennyATS Docs</title>
+    <title>MCP Server &amp; Integrations - PennyATS Docs</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
     <script src="public/site.js" defer></script>
@@ -108,7 +108,7 @@
           </div>
           <h1>MCP Server &amp; Reference Integrations</h1>
           <p class="lead">
-            <code>packages/mcp</code> is a Model Context Protocol server that lets Claude, Cursor, and remote HTTP assistants operate PennyATS strictly through <code>/api/v1</code> — never touching Postgres directly.
+            <code>packages/mcp</code> is a Model Context Protocol server that lets Claude, Cursor, and remote HTTP assistants operate PennyATS strictly through <code>/api/v1</code>, never touching Postgres directly.
           </p>
         </header>
 
@@ -149,7 +149,7 @@
                 <tr><td><code>add_note</code></td><td><span class="status operator">write</span></td><td><code>notes:write</code></td><td>Records a candidate note authored by the key’s user.</td></tr>
                 <tr><td><code>reject_application</code></td><td><span class="status planned">destructive</span></td><td><code>applications:write</code></td><td>Previews or rejects with a standard reason (requires <code>confirm: true</code>).</td></tr>
                 <tr><td><code>send_email</code></td><td><span class="status planned">destructive</span></td><td><code>emails:send</code></td><td>Previews or sends a template email via configured SMTP (<code>confirm: true</code>).</td></tr>
-                <tr><td><code>delete_candidate</code></td><td><span class="status planned">destructive</span></td><td><code>candidates:delete</code></td><td>Permanently deletes a candidate record — Admin keys only (<code>confirm: true</code>).</td></tr>
+                <tr><td><code>delete_candidate</code></td><td><span class="status planned">destructive</span></td><td><code>candidates:delete</code></td><td>Permanently deletes a candidate record, Admin keys only (<code>confirm: true</code>).</td></tr>
               </tbody>
             </table>
           </div>
@@ -304,7 +304,7 @@ WEBHOOK_SECRET=whsec_... <span class="tok-kw">pnpm</span> <span class="tok-flag"
         </div>
         <div class="footer-bottom">
           <span>PennyATS · Free and open-source software under the MIT License.</span>
-          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+          <span>Self-hosted software: operators own infrastructure, backups, and compliance.</span>
         </div>
       </div>
     </footer>

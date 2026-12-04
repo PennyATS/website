@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d1714" />
     <meta name="description" content="PennyATS is an open-source, self-hosted applicant tracking system that runs on your own Postgres database with blind scorecards, RBAC, candidate integrity checks, REST API, and an MCP server." />
-    <meta property="og:title" content="PennyATS — Open-source recruiting infrastructure on your Postgres" />
+    <meta property="og:title" content="PennyATS - Open-source recruiting infrastructure on your Postgres" />
     <meta property="og:description" content="Run jobs, pipelines, blind scorecards, careers pages, and agent-ready workflows on your own Postgres database with $0 per-seat software licensing." />
     <meta property="og:type" content="website" />
-    <title>PennyATS — Open-source ATS on your own Postgres</title>
+    <title>PennyATS - Open-source ATS on your own Postgres</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
     <script src="public/site.js" defer></script>
@@ -71,7 +71,7 @@
             </div>
             <h1 id="hero-title">The hiring platform <span class="accent">you run on your own Postgres.</span></h1>
             <p class="lead">
-              Jobs, drag-and-drop pipelines, blind interview scorecards, public careers pages, and agent-ready APIs — with zero per-seat software fees and optional BYOK AI that stays off until you turn it on.
+              Jobs, drag-and-drop pipelines, blind interview scorecards, public careers pages, and agent-ready APIs, with zero per-seat software fees and optional BYOK AI that stays off until you turn it on.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="get-started.html">Deploy your instance →</a>
@@ -207,7 +207,7 @@
             <p class="eyebrow">System architecture</p>
             <h2 id="arch-title">One permission engine across people, APIs, and AI agents.</h2>
             <p class="lead">
-              Every UI action, REST endpoint, and MCP tool runs through the same role checks, blind-scorecard rules, and Postgres row-level policies — inside infrastructure you control.
+              Every UI action, REST endpoint, and MCP tool runs through the same role checks, blind-scorecard rules, and Postgres row-level policies, inside infrastructure you control.
             </p>
           </div>
 
@@ -285,7 +285,7 @@
                   <strong>Persistent Resume Volume</strong>
                   <span class="node-tag">STORAGE_DIR</span>
                 </div>
-                <p>Local volume storage served strictly as attachment downloads — never rendered inline in the browser.</p>
+                <p>Local volume storage served strictly as attachment downloads, never rendered inline in the browser.</p>
               </div>
               <div class="arch-node">
                 <div class="arch-node-head">
@@ -306,7 +306,7 @@
             <p class="eyebrow">Built differently</p>
             <h2 id="diff-title">Everyday ATS rigor without the per-seat tax.</h2>
             <p class="lead">
-              PennyATS focuses on the structured recruiting workflows startups and growing teams use every day — backed by verifiable code instead of vendor lock-in.
+              PennyATS focuses on the structured recruiting workflows startups and growing teams use every day, backed by verifiable code instead of vendor lock-in.
             </p>
           </div>
 
@@ -317,7 +317,7 @@
                 <p class="eyebrow">Predictable economics</p>
                 <h3>Stop rationing interviewer logins to control your ATS bill.</h3>
                 <p>
-                  Hosted recruiting platforms bundle infrastructure and support into recurring software contracts. With PennyATS, the software license is $0 — you pay your cloud provider directly for a small server, Postgres, and backups, and own the ops.
+                  Hosted recruiting platforms bundle infrastructure and support into recurring software contracts. With PennyATS, the software license is $0, you pay your cloud provider directly for a small server, Postgres, and backups, and own the ops.
                 </p>
                 <ul class="micro-bullets">
                   <li>no per-seat software fee</li>
@@ -392,7 +392,7 @@
             <article class="bento-card">
               <div class="bento-copy">
                 <p class="eyebrow">Optional AI &amp; MCP guardrails</p>
-                <h3>AI stays off by default — and agents ask before acting.</h3>
+                <h3>AI stays off by default, and agents ask before acting.</h3>
                 <p>
                   No AI buttons appear until an admin supplies an Anthropic, OpenAI, or compatible local endpoint key. Before prompts leave your server, pattern redaction strips emails, phones, and URLs.
                 </p>
@@ -473,7 +473,7 @@
               <p class="eyebrow">Agent-ready developer platform</p>
               <h2 id="dev-title">Operate your entire recruiting pipeline from code or Claude.</h2>
               <p class="lead">
-                The API isn’t a bolted-on webhook shim. Moving an application via <code>/api/v1</code> executes the exact same TypeScript workflow as dragging a card on the board — logging stage history, creating stage interviews, and queuing signed webhooks.
+                The API isn’t a bolted-on webhook shim. Moving an application via <code>/api/v1</code> executes the exact same TypeScript workflow as dragging a card on the board, logging stage history, creating stage interviews, and queuing signed webhooks.
               </p>
               <ul class="check-list" style="margin-top: 26px;">
                 <li style="color: var(--obsidian-text);">OpenAPI 3.1 spec served live at <code>/api/v1/openapi.json</code></li>
@@ -605,7 +605,7 @@
             <details class="faq-item" open>
               <summary>Is there a hosted cloud version or live public demo?</summary>
               <div class="faq-answer">
-                Not yet. PennyATS is free, self-hosted software — there is no managed cloud offering today. Demo mode with synthetic recruiting data and scheduled resets is built and smoke-tested in CI, and you can <a href="docs.html#demo-mode">run the demo locally with Docker Compose</a> while public demo hosting is being prepared.
+                Not yet. PennyATS is free, self-hosted software, there is no managed cloud offering today. Demo mode with synthetic recruiting data and scheduled resets is built and smoke-tested in CI, and you can <a href="docs.html#demo-mode">run the demo locally with Docker Compose</a> while public demo hosting is being prepared.
               </div>
             </details>
 
@@ -640,7 +640,7 @@
             <details class="faq-item">
               <summary>Can we migrate active candidates from spreadsheets or another ATS?</summary>
               <div class="faq-answer">
-                Yes, for current candidate and application rows. The built-in CSV importer maps Greenhouse-style or custom headers (up to 500 rows / 2 MB per batch) and deduplicates by email. Historical stage timelines, notes, scorecards, and resume binaries do not transfer via CSV — see <a href="docs-schema.html#csv-migration">the migration guide</a>.
+                Yes, for current candidate and application rows. The built-in CSV importer maps Greenhouse-style or custom headers (up to 500 rows / 2 MB per batch) and deduplicates by email. Historical stage timelines, notes, scorecards, and resume binaries do not transfer via CSV, see <a href="docs-schema.html#csv-migration">the migration guide</a>.
               </div>
             </details>
           </div>
@@ -709,7 +709,7 @@
         </div>
         <div class="footer-bottom">
           <span>PennyATS · Free and open-source software under the MIT License.</span>
-          <span>Self-hosted software — operators own infrastructure, backups, and compliance.</span>
+          <span>Self-hosted software: operators own infrastructure, backups, and compliance.</span>
         </div>
       </div>
     </footer>

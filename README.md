@@ -9,7 +9,7 @@ From this repository, run `npm run start` and open `http://127.0.0.1:4173/`. Set
 ## Pages
 
 - **Marketing & evaluation:** Home (`index.html`), Features (`features.html`), Use Cases (`use-cases.html`), Why PennyATS (`why.html`), Security & Trust (`security.html`), Roadmap (`roadmap.html`), Get Started (`get-started.html`), Implementation (`implementation.html`), and Long-Term Support (`long-term-support.html`).
-- **In-site SaaS documentation hub:** Quickstart & Overview (`docs.html`), Deployment & Env Reference (`docs-deploy.html`), Careers Page & Domains (`docs-careers.html`), REST API & Webhooks (`docs-api.html`), MCP Server & Integrations (`docs-mcp.html`), Open Data Schema & Migration (`docs-schema.html`), and Postgres RLS, Auth & Compliance (`docs-security.html`) — each pairing inline code blocks and reference tables with direct GitHub source links.
+- **In-site SaaS documentation hub:** Quickstart & Overview (`docs.html`), Deployment & Env Reference (`docs-deploy.html`), Careers Page & Domains (`docs-careers.html`), REST API & Webhooks (`docs-api.html`), MCP Server & Integrations (`docs-mcp.html`), Open Data Schema & Migration (`docs-schema.html`), and Postgres RLS, Auth & Compliance (`docs-security.html`), each pairing inline code blocks and reference tables with direct GitHub source links.
 
 ## Content rules
 
